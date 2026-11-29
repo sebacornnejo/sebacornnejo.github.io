@@ -26,6 +26,7 @@ a{color:#2f6fa8}a:hover{color:#ef7f5f}
 [data-piece]>span{zoom:var(--ui,1)}
 [data-bubble]{font-size:calc(14px * var(--ui,1))!important;max-width:calc(258px * var(--ui,1))!important;padding:calc(8px * var(--ui,1)) calc(12px * var(--ui,1))!important;border-radius:calc(16px * var(--ui,1))!important}
 [data-tip]{font-size:calc(14px * var(--ui,1))!important;padding:calc(8px * var(--ui,1)) calc(12px * var(--ui,1))!important}
+@supports (bottom: env(safe-area-inset-bottom)) { nav[data-room-nav], aside { margin-bottom: env(safe-area-inset-bottom, 0px) } }
 /* Táctil: solo scroll vertical nativo (sin pellizco ni doble toque); los canvas de gráficos mantienen touch-action:none */
 html,body{touch-action:pan-y;overscroll-behavior-x:none}
 *{-webkit-tap-highlight-color:transparent}
@@ -48,7 +49,7 @@ input[type=range]{zoom:1.75;width:100%!important;height:18px;margin:0;touch-acti
 [data-room-nav]>button{flex:0 0 auto}
 [data-rumbo-control] button:focus-visible{outline:2px solid #1f3042;outline-offset:2px}
 /* Movil: cabecera compacta en 2 filas max (objetivos tactiles 44 px = boton 32 + ::after 6 por lado) */
-@media (max-width:819px),(max-height:500px){
+@media (max-width:819px),(max-height:519px) and (orientation:landscape){
 header{top:8px!important;gap:6px!important}
 header>a{min-height:40px!important;padding:6px 14px!important;position:relative;align-items:center!important}
 header>a::after{content:'';position:absolute;inset:-2px}
@@ -60,14 +61,24 @@ header>a>span+span{display:none!important}
 [data-hg="1"]>span{font-size:11px!important;padding:0 9px!important;line-height:32px!important;height:32px;box-sizing:border-box;white-space:nowrap}
 [data-hg] button{min-height:32px!important;padding:0 9px!important;font-size:12px!important;white-space:nowrap}
 [data-hg="3"]>button:last-child{width:32px!important;height:32px!important;padding:0!important}
+[data-hg="2"]{max-height:60px;transition:max-height .25s ease,opacity .25s ease,margin .25s ease,padding .25s ease,visibility 0s linear 0s}
+header{transition:row-gap .25s ease}
 }
 @media (min-width:520px) and (max-width:699px){header>a>span+span{display:inline!important}}
 @media (max-width:399px){header{left:8px!important;right:8px!important}}
 @media (max-width:699px){[data-hg="2"]{flex:1 0 100%;justify-content:space-between}}
+/* Modo lectura (movil vertical / apaisado) con pieza abierta: tarjeta y barra de salas fuera, cabecera a 1 fila */
+[data-hudroot],nav[data-room-nav]{transition:opacity .25s ease,visibility 0s linear 0s}
+[data-rd="1"] [data-hudroot],[data-rd="1"] nav[data-room-nav]{opacity:0;visibility:hidden;pointer-events:none!important;transition:opacity .25s ease,visibility 0s linear .25s}
+[data-rd="1"] [data-hudroot] *{pointer-events:none!important}
+@media (max-width:699px){[data-rd="1"][data-mode="mob"] header{row-gap:0!important}[data-rd="1"][data-hm="0"][data-mode="mob"] [data-hg="2"]{max-height:0;padding-top:0!important;padding-bottom:0!important;margin:0;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transition:max-height .25s ease,opacity .25s ease,margin .25s ease,padding .25s ease,visibility 0s linear .25s}}
+@media (min-width:700px){[data-rd="1"][data-hm="0"][data-mode="mob"] [data-hg="2"]{display:none!important}}
+[data-mode="short"] nav[data-room-nav]{bottom:6px!important;padding:2px 5px!important}
+[data-sheet-head]{user-select:none;-webkit-user-select:none}
 [data-bubble]{text-wrap:balance;box-sizing:border-box}[data-bubble][data-who]::before{content:attr(data-who) ' · ';font-weight:800}[data-bubble]::after{content:'';position:absolute;left:var(--tail-x,50%);bottom:-7px;width:11px;height:11px;background:#fff;border-right:2px solid #1f3042;border-bottom:2px solid #1f3042;transform:translateX(-50%) rotate(45deg);opacity:var(--tail-o,0);transition:opacity .2s}
 </style>
 </helmet>
-<div ref="{{ museumRef }}" style="position:relative">
+<div ref="{{ museumRef }}" data-mode="{{ mode }}" data-rd="{{ rd }}" data-hm="{{ hm }}" style="position:relative">
 <div ref="{{ gl }}" style="position:fixed;inset:0;z-index:0"></div>
 <div data-tip ref="{{ tip }}" style="position:fixed;left:0;top:0;z-index:45;pointer-events:none;opacity:0;transition:opacity .15s;background:#1f3042;color:#fff;font:600 14px 'Atkinson Hyperlegible','Noto Sans',sans-serif;padding:8px 12px;border-radius:12px;white-space:nowrap"></div>
 <div data-bubble ref="{{ bub }}" style="position:fixed;left:0;top:0;z-index:22;pointer-events:none;opacity:0;transition:opacity .25s;background:#fff;border:2px solid #1f3042;color:#1f3042;font:600 14px/1.35 'Atkinson Hyperlegible','Noto Sans',sans-serif;padding:8px 12px;border-radius:16px;max-width:258px;box-shadow:0 8px 20px rgba(31,48,66,0.15)"></div>
@@ -77,14 +88,14 @@ header>a>span+span{display:none!important}
     <span style="background:#1f3042;color:#fff;font:600 12px 'Atkinson Hyperlegible','Noto Sans',sans-serif;padding:3px 9px;border-radius:99px;white-space:nowrap">{{ pn.lab }}</span>
   </button></sc-for>
 </div>
-<header data-ui ref="{{ headerRef }}" style="position:fixed;top:12px;left:12px;right:12px;z-index:30;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;pointer-events:none">
+<header data-ui ref="{{ headerRef }}" style="position:fixed;top:12px;left:12px;right:12px;z-index:{{ hdrZ }};display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;pointer-events:none">
   <a href="#inicio" style="pointer-events:auto;text-decoration:none;color:#1f3042;background:rgba(255,250,243,0.94);border-radius:99px;padding:10px 16px;display:flex;align-items:baseline;gap:8px;box-shadow:0 6px 20px rgba(31,48,66,0.1)"><span style="font:800 18px 'Bricolage Grotesque','Noto Sans',sans-serif">Sala del Oleaje</span><span style="font:11px 'JetBrains Mono',monospace;color:#56697a;text-transform:uppercase">faro-museo del mar</span></a>
   <div data-hc style="pointer-events:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:rgba(255,250,243,0.94);border-radius:99px;padding:6px;box-shadow:0 6px 20px rgba(31,48,66,0.1)">
     <div data-hg="1" style="display:contents"><span style="font:600 12px 'JetBrains Mono',monospace;background:#3fae8a;color:#fff;border-radius:99px;padding:8px 11px">Sellos {{ doneN }}/{{ selloTot }}</span></div><div data-hg="2" style="display:contents">
     <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4"><button onClick="{{ r.pick }}" style="border:1.5px solid {{ r.c }};background:{{ r.bg }};color:#1f3042;border-radius:99px;padding:6px 12px;font:600 13px 'Atkinson Hyperlegible','Noto Sans',sans-serif;cursor:pointer;min-height:34px">{{ r.name }}</button></sc-for>
     <div ref="{{ rumboRef }}" data-rumbo-control style="display:inline-flex">
       <button ref="{{ rumboButton }}" onClick="{{ toggleRumbo }}" aria-expanded="{{ rumboExpanded }}" aria-controls="rumbo-opciones" style="border:1.5px solid #c9b8a4;background:transparent;color:#1f3042;border-radius:99px;padding:6px 12px;font:12px 'JetBrains Mono',monospace;cursor:pointer;min-height:34px">{{ rumboLabel }}</button>
-      <sc-if value="{{ rumboMenu }}" hint-placeholder-val="{{ false }}"><div id="rumbo-opciones" role="group" aria-label="Elige tu rumbo" style="position:fixed;right:12px;top:calc(var(--header-bottom,58px) / var(--ui,1) + 10px);width:min(340px,calc((100vw - 24px) / var(--ui,1)));max-height:calc((100vh - var(--header-bottom,58px)) / var(--ui,1) - 24px);box-sizing:border-box;overflow:auto;padding:12px 14px;display:grid;gap:7px;background:#fffaf3;border-radius:20px;box-shadow:0 8px 24px rgba(31,48,66,0.15)">
+      <sc-if value="{{ rumboMenu }}" hint-placeholder-val="{{ false }}"><div id="rumbo-opciones" role="group" aria-label="Elige tu rumbo" style="position:fixed;right:12px;top:calc(var(--header-bottom,58px) / var(--ui,1) + 10px);width:min(340px,calc((100vw - 24px) / var(--ui,1)));max-height:calc((100vh - var(--header-bottom,58px)) / var(--ui,1) - 24px);box-sizing:border-box;overflow:auto;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;background:#fffaf3;border-radius:20px;box-shadow:0 8px 24px rgba(31,48,66,0.15)">
         <sc-for list="{{ rumboOptions }}" as="r" hint-placeholder-count="4"><button onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="text-align:left;display:grid;gap:3px;padding:8px 12px;border-radius:12px;border:1.5px solid #eadccb;background:{{ r.bg }};color:#1f3042;font:14px 'Atkinson Hyperlegible','Noto Sans',sans-serif;cursor:pointer"><strong>{{ r.title }}{{ r.mark }}</strong><span>{{ r.phrase }}</span></button></sc-for>
       </div></sc-if>
     </div>
@@ -92,7 +103,7 @@ header>a>span+span{display:none!important}
     <button onClick="{{ openTut }}" aria-label="Ver tutorial" style="width:34px;height:34px;border-radius:50%;border:1.5px solid #1f3042;background:#fff;color:#1f3042;font:800 15px 'Bricolage Grotesque','Noto Sans',sans-serif;cursor:pointer">?</button></div>
   </div>
 </header>
-<div data-ui ref="{{ hudRef }}" style="position:fixed;top:max(70px,calc(var(--header-bottom,58px) / var(--ui,1) + 10px));left:12px;z-index:28;width:{{ hudW }};pointer-events:none">
+<div data-ui data-hudroot ref="{{ hudRef }}" style="position:fixed;top:max(70px,calc(var(--header-bottom,58px) / var(--ui,1) + 10px));left:12px;z-index:28;width:{{ hudW }};pointer-events:none">
   <div onClick="{{ hudTap }}" style="pointer-events:auto;background:rgba(255,250,243,0.95);border-radius:20px;padding:{{ hudPad }};box-shadow:0 8px 24px rgba(31,48,66,0.12);transition:padding .25s ease;cursor:{{ hudCur }}"><div style="display:grid;grid-template-rows:{{ hudRowsF }};opacity:{{ hudOpF }};visibility:{{ hudVisF }};transition:grid-template-rows .25s ease,opacity .25s ease,visibility 0s linear {{ hudVisDF }}"><div style="overflow:hidden;min-height:0"><div style="display:grid;gap:7px">
     <span style="font:600 11px 'JetBrains Mono',monospace;color:#56697a;text-transform:uppercase;letter-spacing:.05em">{{ hudK }}</span>
     <sc-if value="{{ hudFull }}" hint-placeholder-val="{{ true }}"><span style="font:800 20px/1.15 'Bricolage Grotesque','Noto Sans',sans-serif;color:#1f3042">{{ hudQ }}</span></sc-if>
@@ -108,8 +119,8 @@ header>a>span+span{display:none!important}
   <sc-for list="{{ navs }}" as="n" hint-placeholder-count="9"><button data-nav-room="{{ n.room }}" onClick="{{ n.go }}" aria-current="{{ n.current }}" style="border:none;background:{{ n.bg }};color:{{ n.fg }};border-radius:99px;min-width:36px;min-height:36px;padding:0 8px;font:600 12px 'JetBrains Mono',monospace;cursor:pointer;white-space:nowrap">{{ n.lab }}{{ n.mark }}</button></sc-for>
   <button onClick="{{ nextRoom }}" aria-label="Sala siguiente" style="position:sticky;right:0;z-index:1;box-shadow:0 0 0 6px #fffaf3;border:none;background:#ef7f5f;color:#fff;border-radius:99px;min-width:36px;min-height:36px;font:700 16px sans-serif;cursor:pointer">›</button>
 </nav>
-<aside data-ui style="position:fixed;z-index:35;top:{{ dTop }};bottom:{{ dBot }};right:{{ dRight }};left:{{ dLeft }};width:{{ dW }};height:{{ dH }};transform:{{ dX }};transition:transform .45s cubic-bezier(.2,.9,.25,1);background:#fffaf3;border-radius:26px;box-shadow:0 24px 60px rgba(31,48,66,0.25);display:flex;flex-direction:column;overflow:hidden">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 10px 18px;border-bottom:1.5px solid #f0e3d3"><span style="font:600 12px 'JetBrains Mono',monospace;color:#56697a;text-transform:uppercase;letter-spacing:.05em">{{ dKick }}</span><button onClick="{{ closeD }}" aria-label="Cerrar" style="width:38px;height:38px;border-radius:50%;border:1.5px solid #1f3042;background:#fff;color:#1f3042;cursor:pointer;font:700 18px sans-serif">×</button></div>
+<aside data-ui style="position:fixed;z-index:35;top:{{ dTop }};bottom:{{ dBot }};right:{{ dRight }};left:{{ dLeft }};width:{{ dW }};height:{{ dH }};transform:{{ dX }};transition:{{ dTr }};pointer-events:{{ dPE }};background:#fffaf3;border-radius:26px;box-shadow:0 24px 60px rgba(31,48,66,0.25);display:flex;flex-direction:column;overflow:hidden">
+  <div data-sheet-head style="touch-action:{{ gTouch }};flex:none"><div data-grab style="display:{{ gDisp }};justify-content:center;padding:12px 0 6px;cursor:pointer"><span style="width:44px;height:5px;border-radius:99px;background:#d9c6b0"></span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 10px 18px;border-bottom:1.5px solid #f0e3d3"><span style="font:600 12px 'JetBrains Mono',monospace;color:#56697a;text-transform:uppercase;letter-spacing:.05em">{{ dKick }}</span><button onClick="{{ closeD }}" aria-label="Cerrar" style="width:38px;height:38px;border-radius:50%;border:1.5px solid #1f3042;background:#fff;color:#1f3042;cursor:pointer;font:700 18px sans-serif">×</button></div></div>
   <div style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 20px;display:grid;gap:14px;align-content:start">
 <sc-if value="{{ op.c00 }}" hint-placeholder-val="{{ false }}"><div style="display:grid;gap:14px"><h3 style="margin:0;font:800 clamp(26px,3vw,32px)/1.05 'Bricolage Grotesque','Noto Sans',sans-serif;color:#1f3042;letter-spacing:-.01em">Entender el estado del mar</h3><p style="margin:0;font-size:18px;line-height:1.55;color:#1f3042;text-wrap:pretty">La superficie del mar parece un caos, pero guarda muchísima información. En este faro-museo vas a mover el viento con tus manos, producir y contar olas, y descubrir cómo ese caos se convierte en información y datos que nos sirven para navegar, surfear y cuidar la costa.</p><div style="display:grid;gap:8px"><div style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #1f3042;display:grid;place-items:center;font:800 16px 'Bricolage Grotesque','Noto Sans',sans-serif;box-shadow:0 0 0 6px rgba(239,127,95,0.25);flex:none">1</span><span style="font-size:15px;line-height:1.4">Baja con la rueda o desliza para recorrer el muelle: cada habitación es una sala.</span></div><div style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #1f3042;display:grid;place-items:center;font:800 16px 'Bricolage Grotesque','Noto Sans',sans-serif;box-shadow:0 0 0 6px rgba(239,127,95,0.25);flex:none">2</span><span style="font-size:15px;line-height:1.4">Toca los puntos numerados que laten: cada uno abre una pieza de la historia.</span></div><div style="display:flex;gap:10px;align-items:center"><span style="width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #1f3042;display:grid;place-items:center;font:800 16px 'Bricolage Grotesque','Noto Sans',sans-serif;box-shadow:0 0 0 6px rgba(239,127,95,0.25);flex:none">3</span><span style="font-size:15px;line-height:1.4">Toca el objeto otra vez para hacerlo funcionar, y cumple la misión para ganar un sello.</span></div></div><button onClick="{{ openTut }}" style="justify-self:start;background:#fff;color:#1f3042;border:1.5px solid #1f3042;border-radius:99px;padding:9px 15px;font:600 14px 'Atkinson Hyperlegible','Noto Sans',sans-serif;cursor:pointer;min-height:42px">Ver el tutorial otra vez</button><div style="display:grid;gap:4px;background:#e8f1f6;border-radius:14px;padding:12px 14px"><span style="font:600 11px 'JetBrains Mono',monospace;color:#2f6fa8;text-transform:uppercase;letter-spacing:.05em">Dato real</span><span style="font-size:15px;line-height:1.45;color:#1f3042">El museo se basa en la infografía «Understanding a Sea State» y en temas que estudian oceanógrafos del mar argentino y del Río de la Plata.</span></div></div></sc-if>
 <sc-if value="{{ op.c0ocean }}" hint-placeholder-val="{{ false }}"><div style="display:grid;gap:14px"><div style="display:flex;gap:12px;align-items:center"><span style="width:60px;height:60px;border-radius:50%;background:#7fb8e6;display:grid;place-items:center;font:800 26px 'Bricolage Grotesque','Noto Sans',sans-serif;color:#1f3042;flex:none">W</span><div style="display:grid;gap:2px"><h3 style="margin:0;font:800 clamp(26px,3vw,32px)/1.05 'Bricolage Grotesque','Noto Sans',sans-serif;color:#1f3042;letter-spacing:-.01em">Walter</h3><span style="font-size:15px;color:#56697a">el oceanógrafo</span></div></div><p style="margin:0;font-size:18px;line-height:1.55;color:#1f3042;text-wrap:pretty">Walter es oceanógrafo costero. Estudia las olas, las ondas de tormenta y hasta los «meteotsunamis» que a veces sorprenden en las playas bonaerenses. Trabaja con modelos numéricos: programas que simulan el mar en la computadora, desde el Río de la Plata hasta la Antártida.</p><p style="margin:0;font-size:16px;line-height:1.5;color:#1f3042;text-wrap:pretty">En el museo te muestra los números detrás de cada ola. Nunca suelta su libreta: todo lo anota.</p><div style="display:flex;flex-wrap:wrap;gap:6px"><span style="background:#f3e8da;border-radius:99px;padding:5px 10px;font-size:13px;color:#1f3042">Libreta colgando</span><span style="background:#f3e8da;border-radius:99px;padding:5px 10px;font-size:13px;color:#1f3042">Modelos numéricos</span><span style="background:#f3e8da;border-radius:99px;padding:5px 10px;font-size:13px;color:#1f3042">Río de la Plata · Antártida</span></div><button onClick="{{ pick.ocean }}" style="justify-self:start;background:#7fb8e6;color:#1f3042;border:2px solid #1f3042;border-radius:99px;padding:10px 16px;font:700 15px 'Atkinson Hyperlegible','Noto Sans',sans-serif;cursor:pointer;min-height:44px">{{ pickLab.ocean }}</button></div></sc-if>
@@ -305,7 +316,7 @@ class Component extends DCLogic {
     7: [{ id: '7-1', lab: 'Anillo', a: [-2.9, 2.7, 1.6] }, { id: '7-2', lab: 'Faro', a: [0.3, 4.6, 0.5] }, { id: '7-3', lab: 'Póster', a: [-3.9, 1.75, -1.2] }],
     8: [{ id: '8-1', lab: 'Tu historia', a: [2.7, 4.3, -0.6] }, { id: '8-0', lab: 'Pasaporte', a: [-3.6, 2.2, 2.6] }]
   };
-  state = { hudMin: false, lowH: false, rumbo: this.initialRumbo(), rumboMenu: false, rumboCheer: '', role: null, showF: null, U: 12, F: 300, gamma: 3.3, hsw: 1.2, tsw: 13, seed: 7, winC: 12, winW: 1, hw: null, third: false, stormH: 6, sh: null, thW: 190, sig: 25, thS: 230, ch: null, room: 0, done: {}, open: null, seen: {}, season: 'invierno', tut: null, mob: false, comp: [0.7, 0.4, 0.25], eq: null, playH: false, tick: 0 };
+  state = { hudMin: false, lowH: false, sheet: 'medio', vvh: 0, rumbo: this.initialRumbo(), rumboMenu: false, rumboCheer: '', role: null, showF: null, U: 12, F: 300, gamma: 3.3, hsw: 1.2, tsw: 13, seed: 7, winC: 12, winW: 1, hw: null, third: false, stormH: 6, sh: null, thW: 190, sig: 25, thS: 230, ch: null, room: 0, done: {}, open: null, seen: {}, season: 'invierno', tut: null, mob: false, comp: [0.7, 0.4, 0.25], eq: null, playH: false, tick: 0 };
   r1 = React.createRef(); r1b = React.createRef(); r2 = React.createRef(); r2z = React.createRef(); r3 = React.createRef(); r4 = React.createRef(); r5 = React.createRef(); r6 = React.createRef(); r7 = React.createRef(); r5b = React.createRef();
   museumRef = React.createRef(); headerRef = React.createRef(); hudRef = React.createRef(); navRef = React.createRef(); creditRef = React.createRef(); logoRef = React.createRef();
   rumboRef = React.createRef(); rumboButton = React.createRef();
@@ -480,7 +491,7 @@ class Component extends DCLogic {
     }
     const dd = [0.56, 0.5, 0.66], nn = Math.hypot(dd[0], dd[1], dd[2]); this.dir = dd.map(v => v / nn);
     this.onScroll = () => this.measure(); window.addEventListener('scroll', this.onScroll, { passive: true });
-    this.onResize = () => { this._zkey = null; this.bubSize = null; this.resize3(); this.measure(); this.updateChrome(); const mob = window.innerWidth < 820, lowH = window.innerHeight < 500; if (lowH !== !!this.state.lowH) this.setState({ lowH }); if (mob !== this.state.mob) this.setState({ mob }); else this.drawStatic(); }; window.addEventListener('resize', this.onResize);
+    this.onResize = () => { this._zkey = null; this.bubSize = null; this.resize3(); this.measure(); this.updateChrome(); const mob = window.innerWidth < 820, lowH = window.innerHeight < 520 && window.innerWidth > window.innerHeight; if (lowH !== !!this.state.lowH) this.setState({ lowH }); if (mob !== this.state.mob) this.setState({ mob }); else this.drawStatic(); }; window.addEventListener('resize', this.onResize);
     this.onPM = e => { this.px = e.clientX / window.innerWidth - 0.5; this.py = e.clientY / window.innerHeight - 0.5; this.pick(e); }; window.addEventListener('pointermove', this.onPM);
     this.onKey = e => {
       if (e.key !== 'Escape') return;
@@ -497,6 +508,24 @@ class Component extends DCLogic {
     // Táctil: el nombre de la pieza también sale al tocar; se oculta al entrar a cualquier UI fuera del canvas
     this.onPD = e => { if (e.pointerType !== 'mouse') this.pick(e); }; window.addEventListener('pointerdown', this.onPD);
     this.onHudPD = e => { if (!(this.state.mob || this.state.lowH) || this.state.hudMin) return; const t = e.target; if (t === this.R?.domElement || (t.closest && t.closest('[data-piece]'))) { clearTimeout(this._hudT); this.setState({ hudMin: true }); } }; window.addEventListener('pointerdown', this.onHudPD);
+    this.onVV = () => { const v = this.sheetVH(); if (v !== this.state.vvh) this.setState({ vvh: v }); }; window.visualViewport && window.visualViewport.addEventListener('resize', this.onVV);
+    this.onSheetPD = e => {
+      const s = this.state; if (!s.open || !s.mob || s.lowH) return;
+      const aside = this.museumRef.current && this.museumRef.current.querySelector('aside'); if (!aside) return; const t = e.target;
+      if (t === this.R?.domElement || (t.closest && t.closest('[data-piece]'))) { if (s.sheet !== 'mirar') this.setState({ sheet: 'mirar' }); return; }
+      if (!aside.contains(t)) return;
+      if (!t.closest('[data-sheet-head]')) { if (s.sheet === 'mirar' && !t.closest('[aria-label="Cerrar"]')) this.setState({ sheet: 'medio' }); return; }
+      if (e.pointerType === 'mouse' && e.button) return;
+      const H = this.sheetHs(this.sheetVH()), y0 = e.clientY, h0 = aside.getBoundingClientRect().height, onGrab = !!t.closest('[data-grab]');
+      let moved = false, lastY = y0, lastT = performance.now(), vel = 0;
+      const mv = ev => { const dy = y0 - ev.clientY; if (!moved && Math.abs(dy) < 6) return; if (!moved) { moved = true; aside.style.transition = this._dTr; }
+        const now = performance.now(); vel = (lastY - ev.clientY) / Math.max(1, now - lastT); lastY = ev.clientY; lastT = now; aside.style.height = Math.max(H.mirar * 0.8, Math.min(H.leer, h0 + dy)) + 'px'; };
+      const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+        let target = this.state.sheet; if (!moved) { if (onGrab) target = target === 'medio' ? 'mirar' : 'medio'; }
+        else { const proj = parseFloat(aside.style.height) + vel * 140; target = ['mirar', 'medio', 'leer'].reduce((b, k) => Math.abs(H[k] - proj) < Math.abs(H[b] - proj) ? k : b, 'medio'); }
+        aside.style.transition = this._dTr + ', visibility 0s linear 0s'; aside.style.height = H[target] + 'px'; this.setState({ sheet: target }); };
+      window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    }; document.addEventListener('pointerdown', this.onSheetPD, true);
     this.onPO = e => { if (e.target !== this.R?.domElement) this.hideTip(); }; document.addEventListener('pointerover', this.onPO);
     // Sin menú contextual al mantener presionado en pantallas táctiles
     this.onCtx = e => { if (window.matchMedia?.('(pointer:coarse)').matches) e.preventDefault(); }; document.addEventListener('contextmenu', this.onCtx);
@@ -507,18 +536,21 @@ class Component extends DCLogic {
     this.loop = ts => { this.raf = requestAnimationFrame(this.loop); if (this.warming) { this.lt = ts; return; } const dt = Math.min(0.05, (ts - (this.lt || ts)) / 1000); this.lt = ts; this.t += dt * (this.props.velocidad ?? 1); this.drawSea(); this.frame3(dt); this.updateDebug(ts); };
     this.raf = requestAnimationFrame(this.loop);
     let tut = null; try { if (localStorage.getItem('sala-oleaje-tut') !== 'ok') tut = 0; } catch (e) { tut = 0; }
-    this.setState({ tut, mob: window.innerWidth < 820, lowH: window.innerHeight < 500 });
+    this.setState({ tut, mob: window.innerWidth < 820, lowH: window.innerHeight < 520 && window.innerWidth > window.innerHeight, vvh: this.sheetVH() });
     requestAnimationFrame(() => requestAnimationFrame(() => this.measure())); setTimeout(() => { this.measure(); this.drawStatic(); }, 80); setTimeout(() => this.measure(), 600);
     this.mkCover();
     this.initThree().then(() => this.warmUp()).catch(e => { console.error('3D', e); this.endCover(true); });
     document.fonts?.ready.then(() => { this.bubSize = null; });
   }
-  componentWillUnmount() { this.dead = true; clearTimeout(this.rumboTimeout); clearTimeout(this._hudT); window.removeEventListener('pointerdown', this.onHudPD); document.removeEventListener('pointerdown', this.onRumboOutside); document.removeEventListener('pointerdown', this.onFirstGesture, true); document.removeEventListener('keydown', this.onFirstGesture, true); this.cover?.remove();
+  componentWillUnmount() { this.dead = true; clearTimeout(this.rumboTimeout); clearTimeout(this._hudT); clearTimeout(this._ghostT); window.visualViewport && window.visualViewport.removeEventListener('resize', this.onVV); document.removeEventListener('pointerdown', this.onSheetPD, true); window.removeEventListener('pointerdown', this.onHudPD); document.removeEventListener('pointerdown', this.onRumboOutside); document.removeEventListener('pointerdown', this.onFirstGesture, true); document.removeEventListener('keydown', this.onFirstGesture, true); this.cover?.remove();
     if (this.debugApi && window.__sala === this.debugApi) delete window.__sala;
     this.debugView?.remove();
     if (this.headerObserver) this.headerObserver.disconnect(); cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('pointermove', this.onPM); window.removeEventListener('pointerdown', this.onPD); document.removeEventListener('pointerover', this.onPO); document.removeEventListener('contextmenu', this.onCtx); this.kioskStop?.(); window.removeEventListener('keydown', this.onKey); if (this.ro) this.ro.disconnect(); if (this.R) this.R.dispose(); }
+  sheetVH() { return Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight); }
+  sheetHs(vh) { return { mirar: Math.round(Math.min(vh * 0.4, Math.max(vh * 0.24, 200))), medio: Math.round(vh * 0.5), leer: Math.round(vh * 0.88) }; }
   hudArm() { clearTimeout(this._hudT); if (!(this.state.mob || this.state.lowH)) return; this._hudT = setTimeout(() => { if (!this.dead) this.setState({ hudMin: true }); }, 5000); }
   componentDidUpdate() {
+    { const wo = !!this.state.open; if (wo !== this._wasOpen) { this._wasOpen = wo; if (wo && this.state.sheet !== 'medio') this.setState({ sheet: 'medio' }); } }
     { const hc = !!(this.state.mob || this.state.lowH), rc = this.state.room !== this._hudRm; if (rc || hc !== this._hudC) { this._hudRm = this.state.room; this._hudC = hc; if (hc && rc && this.state.hudMin) this.setState({ hudMin: false }); this.hudArm(); } }
     if (this.pendingRumboRoom != null) {
       const target = this.pendingRumboRoom;
@@ -752,17 +784,28 @@ class Component extends DCLogic {
     this.pinsNow = list.map(c => Object.assign({ room: rm }, c));
     const pins = list.map((c, i) => { const on = s.open === c.id, sn = !!seen[c.id]; return { id: c.id, ref: this.pinRef(c.id), lab: c.lab, n: sn && !on ? '✓' : String(i + 1), go: () => this.openCh(c.id), bg: on ? '#1f3042' : sn ? '#3fae8a' : '#ffffff', fg: on || sn ? '#ffffff' : '#1f3042' }; });
     const op = {};
-    Object.values(CH).forEach(pieces => pieces.forEach(c => { op['c' + c.id.replace('-', '')] = s.open === c.id && this.pieceVisible(c.id); }));
-    const oc = s.open && this.pieceVisible(s.open) ? this.chInfo(s.open) : null, ol = oc ? this.piecesByRoom[oc.room] : [], oi = oc ? ol.findIndex(c => c.id === oc.id) : -1, nx = ol[oi + 1];
-    const nextId = oc ? this.slotToRoom[(this.roomToSlot[oc.room] + 1) % this.slotToRoom.length] : null;
-    const nextLab = !oc ? '' : nx ? 'Siguiente: ' + nx.lab + ' →' : nextId === 0 ? 'Volver al inicio ↑' : nextId === 8 ? 'Ver mi pasaporte →' : 'Ir a la Sala ' + this.displayNum(nextId) + ' →';
+    const ocV = s.open && this.pieceVisible(s.open);
+    if (s.open) { this._ghost = s.open; clearTimeout(this._ghostT); this._ghostT = null; }
+    else if (this._ghost && !this._ghostT) this._ghostT = setTimeout(() => { this._ghost = null; this._ghostT = null; if (!this.dead) this.forceUpdate(); }, 650);
+    const shownId = ocV ? s.open : (!s.open ? this._ghost : null);
+    Object.values(CH).forEach(pieces => pieces.forEach(c => { op['c' + c.id.replace('-', '')] = shownId === c.id; }));
+    const oc = s.open && this.pieceVisible(s.open) ? this.chInfo(s.open) : null, ocS = oc || (shownId ? this.chInfo(shownId) : null), ol = ocS ? this.piecesByRoom[ocS.room] : [], oi = ocS ? ol.findIndex(c => c.id === ocS.id) : -1, nx = ol[oi + 1];
+    const nextId = ocS ? this.slotToRoom[(this.roomToSlot[ocS.room] + 1) % this.slotToRoom.length] : null;
+    const nextLab = !ocS ? '' : nx ? 'Siguiente: ' + nx.lab + ' →' : nextId === 0 ? 'Volver al inicio ↑' : nextId === 8 ? 'Ver mi pasaporte →' : 'Ir a la Sala ' + this.displayNum(nextId) + ' →';
     const goNext = () => {
       if (!oc) return;
       if (nx) this.openCh(nx.id);
       else { this.setState({ open: null }); this.goRoom(nextId); }
     };
     const hudMin = (mob || !!s.lowH) && !oc && !!s.hudMin;
-    const dOpen = !!oc, dv = mob ? { dTop: 'auto', dBot: '72px', dLeft: '8px', dRight: '8px', dW: 'auto', dH: '58vh', dX: dOpen ? 'translateY(0)' : 'translateY(calc(100% + 90px))' } : { dTop: 'max(72px,calc(var(--header-bottom,58px) / var(--ui,1) + 12px))', dBot: '70px', dLeft: 'auto', dRight: '12px', dW: 'min(440px, calc((100vw - 24px) / var(--ui,1)))', dH: 'auto', dX: dOpen ? 'translateX(0)' : 'translateX(calc(100% + 30px))' };
+    const dOpen = !!oc, dv0 = mob ? { dTop: 'auto', dBot: '72px', dLeft: '8px', dRight: '8px', dW: 'auto', dH: '58vh', dX: dOpen ? 'translateY(0)' : 'translateY(calc(100% + 90px))' } : { dTop: 'max(72px,calc(var(--header-bottom,58px) / var(--ui,1) + 12px))', dBot: '70px', dLeft: 'auto', dRight: '12px', dW: 'min(440px, calc((100vw - 24px) / var(--ui,1)))', dH: 'auto', dX: dOpen ? 'translateX(0)' : 'translateX(calc(100% + 30px))' };
+    const mode = s.lowH ? 'short' : mob ? 'mob' : 'desk'; this.layoutMode = mode;
+    const SH = this.sheetHs(this.sheetVH()), shs = s.sheet || 'medio'; this.sheetState = mode === 'mob' && dOpen ? shs : null;
+    const dv = mode === 'mob' ? { dTop: 'auto', dBot: '8px', dLeft: '8px', dRight: '8px', dW: 'auto', dH: SH[shs] + 'px', dX: dv0.dX }
+      : mode === 'short' ? { dTop: 'calc(var(--header-bottom,48px) / var(--ui,1) + 8px)', dBot: '8px', dLeft: 'auto', dRight: '8px', dW: 'min(400px, 46vw)', dH: 'auto', dX: dOpen ? 'translateX(0)' : 'translateX(calc(100% + 30px))' } : dv0;
+    Object.assign(dv, { mode, rd: mode !== 'desk' && dOpen ? '1' : '0', hdrZ: s.rumboMenu ? 57 : 30, hm: s.rumboMenu ? '1' : '0', gDisp: mode === 'mob' ? 'flex' : 'none', gTouch: mode === 'mob' ? 'none' : 'auto', dPE: dOpen ? 'auto' : 'none',
+      dTr: 'transform .45s cubic-bezier(.2,.9,.25,1)' + (mode === 'mob' ? ', height .25s ease' : '') + ', visibility 0s linear ' + (dOpen ? '0s' : '.45s') });
+    this._dTr = dv.dTr.replace(/, visibility.*$/, '');
     const HOOK = ['Toca a un personaje para conocerlo', '¿Quién fabrica las olas?', '¿Cómo se describe el mar en una hora?', '¿Cómo se mide una ola?', '¿Qué tan grande puede ser la ola más rara?', '¿Cómo suena el mar?', '¿De dónde vienen las olas?', '¿Cómo es el mar de un lugar durante un año?', 'Cerraste el círculo… pero el mar sigue'];
     const pcs = list, nSeen = pcs.filter(c => seen[c.id]).length;
     const SE = Component.SEASONS, EQ = this.eqDefs(), eqv = {};
@@ -792,7 +835,7 @@ class Component extends DCLogic {
       prevRoom: () => this.goRoom(this.slotToRoom[Math.max(0, slot - 1)]),
       nextRoom: () => this.goRoom(this.slotToRoom[Math.min(this.lastSlot, slot + 1)]),
       pins, op, nextLab, goNext, closeD: () => this.setState({ open: null }),
-      dKick: oc ? (oc.room === 0 ? 'Inicio' : oc.room === 8 ? 'Tu historia' : 'Sala ' + this.displayNum(oc.room)) + (' · Pieza ' + (oi + 1) + ' de ' + ol.length) : '',
+      dKick: ocS ? (ocS.room === 0 ? 'Inicio' : ocS.room === 8 ? 'Tu historia' : 'Sala ' + this.displayNum(ocS.room)) + (' · Pieza ' + (oi + 1) + ' de ' + ol.length) : '',
       dLensOn: !!oc && oc.room >= 1 && oc.room <= 7, dLens: oc && oc.room >= 1 && oc.room <= 7 ? this.lens(role)[oc.room - 1] : '',
       hudK: rm === 0 ? 'Inicio · Faro-museo' : rm === 8 ? 'Fin · Tu historia' : 'Sala ' + this.displayNum(rm) + ' · ' + TT[rm], hudQ: rm === 8 && !this.numberedRooms.every(room => d[room]) ? 'Aún faltan sellos… ¡vuelve a buscarlos!' : HOOK[rm],
       hudDots: pcs.map(c => ({ bg: seen[c.id] ? '#3fae8a' : s.open === c.id ? '#1f3042' : '#e6d9c8' })),
@@ -915,7 +958,19 @@ class Component extends DCLogic {
     this.txt(X, 'η(t) de la boya naranja · últimos 60 s', 10, 14); this.txt(X, '±' + K.fmt(amax, 1) + ' m', W - 8, 14, null, 'right');
   }
   // Pixel ratio con tope de 2 y de ~2,6 megapíxeles totales (pantallas 4K / DPR alto), nunca menos de 1.
-  pixelRatio() { const w = window.innerWidth || 1, h = window.innerHeight || 1; return Math.max(1, Math.min(2, window.devicePixelRatio || 1, Math.sqrt(2.6e6 / (w * h)))); }
+  pixelRatio() { const w = window.innerWidth || 1, h = window.innerHeight || 1; return Math.max(1, Math.min(2, this.prCap || 2, window.devicePixelRatio || 1, Math.sqrt(2.6e6 / (w * h)))); }
+  adaptRes(dt) {
+    if (this.settleFrame || !(dt > 0) || document.hidden) return;
+    const now = performance.now(), A = this._ar || (this._ar = { ema: 1 / 60, t: 0, last: now, slow: 0, fast: 0 }), rdt = Math.min(0.25, (now - A.last) / 1000); A.last = now;
+    A.ema += (rdt - A.ema) * 0.06; A.t += rdt;
+    // Modo liviano: entra si no sostiene ~40 fps durante 2 s y sale si vuelve a ~55 fps durante 5 s.
+    if (A.ema > 1 / 40) { A.slow += rdt; A.fast = 0; } else if (A.ema < 1 / 55) { A.fast += rdt; A.slow = 0; }
+    if (!this.lite && A.slow > 2) this.lite = true; else if (this.lite && A.fast > 5) this.lite = false;
+    if (A.t < 1.5) return;
+    const cur = this.R.getPixelRatio(), max = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    if (A.ema > 1 / 42 && cur > 1.01) { this.prCap = Math.max(1, cur - 0.25); A.t = 0; this.resize3(); }
+    else if (A.ema < 1 / 57 && (this.prCap || 2) < max) { this.prCap = Math.min(2, (this.prCap || 1) + 0.25); A.t = -3; this.resize3(); }
+  }
   resize3() { const w = window.innerWidth, h = window.innerHeight; if (!w || !h) return; const mob = w < 820; if (mob !== this.state.mob) this.setState({ mob }); if (!this.R) return; const pr = this.pixelRatio(); if (Math.abs(this.R.getPixelRatio() - pr) > 0.01) this.R.setPixelRatio(pr); this.R.setSize(w, h, false); this.cam.aspect = w / h; this.cam.setViewOffset(w, h, this.offX || 0, this.offY || 0, w, h); this.cam.updateProjectionMatrix(); }
 
   drawLong() {
@@ -1817,7 +1872,7 @@ class Component extends DCLogic {
     const fe = Math.min(this.lastSlot, fl + sm(Math.max(0, Math.min(1, (u - 0.2) / 0.6)))), k0 = Math.floor(fe), q = fe - k0, A = this.view(k0), B = this.view(Math.min(this.lastSlot, k0 + 1)), D = this.dir;
     let tx = A.t[0] + (B.t[0] - A.t[0]) * q, ty = A.t[1] + (B.t[1] - A.t[1]) * q, tz = A.t[2] + (B.t[2] - A.t[2]) * q, d = A.d + (B.d - A.d) * q;
     // En pantallas verticales (kiosco o tablet en retrato) la cámara se aleja para que la sala y el guía entren de lado a lado.
-    { const asp = this.cam.aspect || 1.6; if (asp < 1.25) d *= Math.min(1.9, Math.pow(1.25 / asp, 0.9)); }
+    { const asp = this.cam.aspect || 1.6, Hs = window.innerHeight; if (asp < 1.25) d *= Math.min(1.9, Math.pow(1.25 / asp, 0.9)); else if (Hs < 520) d *= Math.min(1.45, Math.pow(520 / Hs, 0.65)); }
     const rk = this.slotToRoom[Math.round(f)], oc = s.open ? this.chInfo(s.open) : null;
     const k = this.settleFrame ? 1 : 1 - Math.exp(-dt * 3.2), cp = this.camP, ct = this.camT;
     const T = this.rumboTransition;
@@ -1825,6 +1880,8 @@ class Component extends DCLogic {
     const follow = T && T.follow !== false && !this.settleFrame;
     const shift = this.layoutRooms(f, t, k, follow ? T.room : -1);
     tx += shift.x; tz += shift.z;
+    // Salas lejanas, fuera de cuadro: no se actualizan ni se dibujan (menos trabajo por cuadro en teléfonos). En el Final se ven todas.
+    if (!this.warming && !T && f < this.lastSlot - 1.3) this.slotToRoom.forEach((r, sl) => { if (Math.abs(sl - f) > 2.4 && this.rooms[r]) this.rooms[r].g.visible = false; });
     if (follow) {
       // Durante el cambio de rumbo la cámara acompaña a la sala activa, que queda quieta en pantalla.
       // Si el visitante se desplaza a otra sala, la cámara deja de acompañarla y vuelve a su ritmo normal.
@@ -1833,7 +1890,8 @@ class Component extends DCLogic {
       cp.x += mx; ct.x += mx; cp.z += mz; ct.z += mz; this.camShift.x = shift.x; this.camShift.z = shift.z;
     } else this.camShift = null;
     if (this.rumboTransition && t - this.rumboTransition.start >= this.rumboTransition.dur) this.rumboTransition = null;
-    if (oc && oc.room === rk && rk >= 1 && rk <= 7) { const w = this.anchorW(oc); tx += (w.x - tx) * 0.28; ty += (w.y - ty) * 0.15; tz += (w.z - tz) * 0.28; d *= 0.86; }
+    const small = window.innerWidth < 820 || (window.innerHeight < 520 && window.innerWidth > window.innerHeight);
+    if (oc && oc.room === rk && rk >= 1 && rk <= 7) { const w = this.anchorW(oc), k1 = small ? 0.6 : 0.28; tx += (w.x - tx) * k1; ty += (w.y - ty) * (small ? 0.4 : 0.15); tz += (w.z - tz) * k1; d *= small ? 1 : 0.86; }
     { // Resorte críticamente amortiguado: la cámara arranca suave, llega sin rebote y sin una cola larga.
       const cv = this.camV || (this.camV = new THREE.Vector3()), tv = this.camTV || (this.camTV = new THREE.Vector3()), w = 6, h = Math.min(dt, 0.05);
       const gp = [tx + D[0] * d + this.px * 1.6, ty + D[1] * d - this.py * 1.2, tz + D[2] * d - this.px * 1], gt = [tx, ty, tz];
@@ -1842,16 +1900,28 @@ class Component extends DCLogic {
         tv[ax] += (-2 * w * tv[ax] - w * w * (ct[ax] - gt[i])) * h; ct[ax] += tv[ax] * h;
         cv[ax] += (-2 * w * cv[ax] - w * w * (cp[ax] - gp[i])) * h; cp[ax] += cv[ax] * h; }); }
     this.cam.position.copy(cp); this.cam.lookAt(ct); this.sun.position.set(ct.x + 9, ct.y + 22, ct.z + 7); this.sun.target.position.copy(ct);
-    { const Wd = window.innerWidth, Hd = window.innerHeight, mob = Wd < 820, ox = oc && !mob ? (Math.min(440 * (this.uiS || 1), Wd - 24) + 12) / 2 : (!mob ? -80 * (this.uiS || 1) : 0), oy = oc && mob ? Hd * 0.28 : 0;
+    { const Wd = window.innerWidth, Hd = window.innerHeight;
+      if (this.settleFrame || !this._fr || (this._frN = (this._frN || 0) + 1) % 4 === 0) {
+        const vis = el => { if (!el) return null; const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < 0.05) return null;
+          const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 1 && r.top < Hd - 1 && r.right > 1 && r.left < Wd - 1 ? r : null; };
+        const hd = vis(this.headerRef.current), nv = vis(this.navRef.current), hu = vis(this.hudRef.current), as = oc ? vis(document.querySelector('aside')) : null;
+        let L = 0, R = Wd, T = hd ? hd.bottom : 0, B = nv ? nv.top : Hd;
+        if (hu && small) T = Math.max(T, hu.bottom);
+        if (as) { if (as.width > Wd * 0.7) B = Math.min(B, as.top); else R = Math.min(R, as.left); }
+        this._fr = { L, R, T: Math.min(T, Hd * 0.62), B: Math.max(B, Hd * 0.3) };
+      }
+      const F = this._fr, ox = !small && !oc ? -80 * (this.uiS || 1) : Wd / 2 - (F.L + F.R) / 2, oy = !small && !oc ? 0 : Hd / 2 - (F.T + F.B) / 2;
       if (Math.abs(ox - this.offX) > 0.3 || Math.abs(oy - this.offY) > 0.3) { const ko = this.settleFrame ? 1 : 1 - Math.exp(-dt * 5); this.offX += (ox - this.offX) * ko; this.offY += (oy - this.offY) * ko; this.cam.setViewOffset(Wd, Hd, this.offX, this.offY, Wd, Hd); this.cam.updateProjectionMatrix(); } }
+    this.adaptRes(dt);
     if (this.rumboRings?.length && this.rings && t >= this.nextRumboRing && !this.settleFrame) {
       const piece = this.rumboRings.shift();
       this.spawnRing(this.anchorW(piece), 0xf5c451);
       if (navigator.userActivation?.hasBeenActive) this.tone(510, 0.09, 0.025);
       this.nextRumboRing = t + 0.08;
     }
-    const act = i => this.rooms[i].nr > 0.05;
-    { const pa = this.sea.geometry.attributes.position, a = pa.array, b = this.seaBase, n = a.length / 3, SW = this.seaW || [], SP = this.seaWprev, bl = SP && t - this.seaWt < 1.6 ? sm((t - this.seaWt) / 1.6) : 1;
+    // En modo liviano solo se animan la sala actual y las que ocupan casi toda la vista.
+    this.fc = (this.fc || 0) + 1; const act = i => this.rooms[i].nr > (this.lite ? 0.6 : 0.05);
+    if (!this.lite || this.settleFrame || (this.fc & 1)) { const pa = this.sea.geometry.attributes.position, a = pa.array, b = this.seaBase, n = a.length / 3, SW = this.seaW || [], SP = this.seaWprev, bl = SP && t - this.seaWt < 1.6 ? sm((t - this.seaWt) / 1.6) : 1;
       // A·cos(kx·x + kz·z + φ − ωt) = A·cos(B)·cos(ωt) + A·sin(B)·sin(ωt): la parte espacial B se calcula una vez por lista de olas.
       const table = list => { this.seaTab = this.seaTab || new Map(); let T = this.seaTab.get(list); if (T) return T;
         T = { C: new Float32Array(list.length * n), S: new Float32Array(list.length * n) };
@@ -2019,7 +2089,7 @@ class Component extends DCLogic {
         // Se estira al subir y se encoge al caer.
         if (fly && G.userData.rig) G.userData.rig.scale.set(0.95 - 0.4 * str, 1.06 + str, 0.95 - 0.4 * str); this.figPost(G, P);
         if (!inRoom) { this.bubState = null; if (bub) bub.style.opacity = 0; }
-        else if (bub) { const v = G.position.clone(); v.y += 2.3 * G.scale.y; v.project(this.cam); const on = gs.p >= 1 && gk === rk && v.z < 1 && s.tut == null; const msg = this.cheer && t - this.cheer < 3.5 ? (this.cheerMsg || '¡Bien!') : this.say(role, gk);
+        else if (bub) { const v = G.position.clone(); v.y += 2.3 * G.scale.y; v.project(this.cam); const on = gs.p >= 1 && gk === rk && v.z < 1 && s.tut == null && !(oc && small); const msg = this.cheer && t - this.cheer < 3.5 ? (this.cheerMsg || '¡Bien!') : this.say(role, gk);
           this.bubState = { on, msg, ax: (v.x + 1) / 2 * window.innerWidth, ay: (1 - v.y) / 2 * window.innerHeight }; } }
       // El personaje anterior se despide con un salto hacia arriba.
       if (gs.exit) { const X = gs.exit, E = X.G, a = (t - X.t0) / 0.6;
