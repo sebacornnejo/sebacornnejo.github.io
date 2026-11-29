@@ -912,13 +912,19 @@ class Component extends DCLogic {
       return b.top + window.scrollY + b.height / 2;
     });
     if (centers[this.lastSlot] - centers[0] < 1) return;
+    const vw = window.innerWidth;
+    if (this._mw != null && vw !== this._mw && this._mf != null) {
+      const fk = Math.max(0, Math.min(this.lastSlot, this._mf)), k = Math.min(this.lastSlot - 1, Math.floor(fk)), cy = centers[k] + (centers[k + 1] - centers[k]) * (fk - k);
+      this._mw = vw; window.scrollTo({ top: Math.max(0, cy - window.innerHeight / 2), behavior: 'instant' }); this.fRoom = fk; return;
+    }
+    this._mw = vw;
     let f = 0;
     if (y >= centers[this.lastSlot]) f = this.lastSlot;
     else for (let slot = 0; slot < this.lastSlot; slot++) if (y >= centers[slot] && y < centers[slot + 1]) {
       f = slot + (y - centers[slot]) / (centers[slot + 1] - centers[slot]);
       break;
     }
-    this.fRoom = f;
+    this.fRoom = f; this._mf = f;
     const room = this.slotToRoom[Math.round(f)];
     if (room !== this.state.room) {
       const open = this.state.open;
@@ -1498,7 +1504,7 @@ class Component extends DCLogic {
     // El globo busca el lugar libre más cercano a la cabeza del guía, sin tapar pines ni la interfaz.
     const bub = this.bub.current, B = this.bubState; if (!bub || !B) return;
     if (bub.textContent !== B.msg) { bub.textContent = B.msg; this.bubSize = null; }
-    const show = B.on && !!B.msg, op = show ? '1' : '0'; if (bub.style.opacity !== op) bub.style.opacity = op; if (!show) return;
+    const show = B.on && !!B.msg, op = show ? '1' : '0'; if (bub.style.opacity !== op) bub.style.opacity = op; if (!show) { this._bg = null; this.bubPos = null; return; }
     const W = document.documentElement.clientWidth, H = window.innerHeight, gap = 6, tail = 10;
     if (!this.bubSize) {
       bub.style.width = ''; const r = document.createRange(); r.selectNodeContents(bub);
@@ -1511,26 +1517,39 @@ class Component extends DCLogic {
     if (this.asideBox) boxes.push(this.asideBox);
     const hits = (l, tp) => boxes.some(b => l < b.right + gap && l + w > b.left - gap && tp < b.bottom + gap && tp + h > b.top - gap);
     const fit = (l, tp) => [Math.max(16, Math.min(W - 16 - w, l)), Math.max(16, Math.min(H - 16 - h, tp))];
-    let left, top, docked = !(B.ax > 0 && B.ax < W && B.ay > 0 && B.ay < H);
-    if (!docked) {
+    const P0 = this.bubPos, nowL = performance.now(), onScr = B.ax > 0 && B.ax < W && B.ay > 0 && B.ay < H;
+    const keep = !!P0 && nowL < (this.bubLock || 0) && !hits(P0.left, P0.top) && (P0.docked || onScr);
+    let left = keep ? P0.left : 0, top = keep ? P0.top : 0, docked = keep ? P0.docked : !onScr;
+    if (!docked && !keep) {
       const [l0, t0] = fit(B.ax - w / 2, B.ay - h - tail), cands = [[l0, t0]];
       boxes.forEach(b => cands.push([l0, b.top - h - gap], [l0, b.bottom + gap], [b.left - w - gap, t0], [b.right + gap, t0]));
       let best = null;
       for (const c of cands) { const [L, T] = fit(c[0], c[1]); if (hits(L, T)) continue; const dd = (L - l0) ** 2 + 1.5 * (T - t0) ** 2; if (!best || dd < best[2]) best = [L, T, dd]; }
       // Histéresis: conserva el lugar anterior si sigue libre y no está mucho peor, y no alterna con el acople.
       const P = this.bubPos;
-      if (P && !P.docked && best && !hits(P.left, P.top)) { const pd = (P.left - l0) ** 2 + 1.5 * (P.top - t0) ** 2; if (pd < best[2] + 1600) best = [P.left, P.top, pd]; }
+      if (P && !P.docked && best && !hits(P.left, P.top)) { const pd = (P.left - l0) ** 2 + 1.5 * (P.top - t0) ** 2, now = performance.now();
+        if (pd < best[2] + 6400) { best = [P.left, P.top, pd]; this.bubBetter = 0; }
+        else if (!this.bubBetter) { this.bubBetter = now; best = [P.left, P.top, pd]; }
+        else if (now - this.bubBetter < 800) best = [P.left, P.top, pd];
+        else this.bubBetter = 0; }
       const limit = P && P.docked ? 200 * 200 : 240 * 240;
       if (best && best[2] < limit) { left = best[0]; top = best[1]; } else docked = true;
     }
-    if (docked) {
+    if (docked && !keep) {
       // Sin lugar junto al guía (o fuera de cuadro): se acopla sobre la barra de salas donde no tape nada.
       const nav = this.navRef.current?.getBoundingClientRect(), base = (nav ? nav.top : H) - h - 10;
       const spot = [[16, base - 34], [W - 16 - w, base - 34], [16, base], [(W - w) / 2, base - 34]].map(c => fit(c[0], c[1])).find(c => !hits(c[0], c[1]));
       if (!spot) { bub.style.opacity = 0; this.bubPos = null; return; }
       [left, top] = spot;
     }
+    if (!keep && (!P0 || P0.docked !== docked || Math.abs(P0.left - left) > 24 || Math.abs(P0.top - top) > 24)) this.bubLock = nowL + 1500;
     this.bubPos = { left, top, docked };
+    { // Deslizamiento: un cambio de lugar grande se recorre en 220 ms en vez de saltar.
+      const g = this._bg;
+      if (!g) this._bg = { from: [left, top], to: [left, top], t0: nowL - 1e3 };
+      else if (Math.abs(left - g.to[0]) > 24 || Math.abs(top - g.to[1]) > 24) { const k = Math.min(1, (nowL - g.t0) / (g.d || 220)), e = k * k * (3 - 2 * k), fx = g.from[0] + (g.to[0] - g.from[0]) * e, fy = g.from[1] + (g.to[1] - g.from[1]) * e; this._bg = { from: [fx, fy], to: [left, top], t0: nowL, d: Math.min(450, 180 + 0.5 * Math.hypot(left - fx, top - fy)) }; }
+      else g.to = [left, top];
+      const G2 = this._bg, k = this.settleFrame ? 1 : Math.min(1, (nowL - G2.t0) / (G2.d || 220)), e = k * k * (3 - 2 * k); left = G2.from[0] + (G2.to[0] - G2.from[0]) * e; top = G2.from[1] + (G2.to[1] - G2.from[1]) * e; }
     const who = docked ? (Component.ROLES.find(r => r.id === this.role())?.name || '') : '';
     if ((bub.dataset.who || '') !== who) { if (who) bub.dataset.who = who; else delete bub.dataset.who; this.bubSize = null; }
     const near = !docked && Math.abs(top + h + tail - B.ay) < 14 && B.ax > left + 10 && B.ax < left + w - 10;
@@ -1555,7 +1574,7 @@ class Component extends DCLogic {
       point.copy(this.anchorW(piece)).project(this.cam);
       const next = this.pinsNow.find(q => !s.seen[q.id]), scale = s.open === piece.id ? 1.08 : s.seen[piece.id] ? 1 : 1 + (piece === next ? 0.09 : 0.025) * Math.sin(t * 4 + i * 1.3);
       return { el, x: (point.x + 1) * window.innerWidth / 2, y: (1 - point.y) * height / 2 - 20 + el.offsetHeight / 2,
-        hx: el.offsetWidth * scale / 2 + 7, hy: el.offsetHeight * scale / 2 + 7, scale,
+        hx: el.offsetWidth * 1.09 / 2 + 7, hy: el.offsetHeight * 1.09 / 2 + 7, scale, id: piece.id,
         ok: point.z < 1 && this.rooms[piece.room].nr > 0.6 && s.tut == null };
     }).filter(Boolean);
     for (const p of pins) {
@@ -1575,14 +1594,28 @@ class Component extends DCLogic {
           const distance = (a - x0) ** 2 + (b - y0) ** 2;
           if (distance < best && fits(a, b)) { best = distance; x = a; y = b; }
         }
+        // Histéresis: si ya estaba desplazado y su lugar anterior sigue libre y no es mucho peor, no se mueve.
+        const pv = this.pinPrev && this.pinPrev[p.id];
+        if (pv && Number.isFinite(best) && fits(pv[0], pv[1])) { const pd = (pv[0] - x0) ** 2 + (pv[1] - y0) ** 2; if (pd < best + 3600) { best = pd; x = pv[0]; y = pv[1]; } }
       }
+      (this.pinPrev || (this.pinPrev = {}))[p.id] = Number.isFinite(best) && best > 0 ? [x, y] : null;
       const visible = Number.isFinite(best);
       if (visible) { obstacles.push({ left: x - p.hx, right: x + p.hx, top: y - p.hy, bottom: y + p.hy }); const g = 1.09 / p.scale; pinBoxes.push({ left: x - p.hx * g, right: x + p.hx * g, top: y - p.hy * g, bottom: y + p.hy * g }); }
       p.el.style.opacity = visible ? 1 : 0;
       p.el.style.visibility = visible ? 'visible' : 'hidden';
       p.el.style.pointerEvents = visible ? 'auto' : 'none';
       p.el.tabIndex = visible ? 0 : -1;
-      if (visible) p.el.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%) scale(' + p.scale + ')';
+      const PG = this._pg || (this._pg = {}), nowP = performance.now();
+      if (!visible) PG[p.id] = null;
+      else { const g = PG[p.id];
+        if (!g) PG[p.id] = { from: [x, y], to: [x, y], t0: nowP - 1e3 };
+        else if (Math.abs(x - g.to[0]) > 24 || Math.abs(y - g.to[1]) > 24) { const k = Math.min(1, (nowP - g.t0) / (g.d || 220)), e = k * k * (3 - 2 * k), fx = g.from[0] + (g.to[0] - g.from[0]) * e, fy = g.from[1] + (g.to[1] - g.from[1]) * e; PG[p.id] = { from: [fx, fy], to: [x, y], t0: nowP, d: Math.min(450, 180 + 0.5 * Math.hypot(x - fx, y - fy)) }; }
+        else g.to = [x, y];
+        if (this.settleFrame) PG[p.id] = { from: [x, y], to: [x, y], t0: nowP - 1e3 };
+        const q = PG[p.id], k = this.settleFrame ? 1 : Math.min(1, (nowP - q.t0) / (q.d || 220)), e = k * k * (3 - 2 * k); let gx = q.from[0] + (q.to[0] - q.from[0]) * e; let gy = q.from[1] + (q.to[1] - q.from[1]) * e;
+        // Si en el camino tocaría la cabecera, la tarjeta, la barra u otro pin, va directo a su lugar.
+        if (this.uiBoxes.concat(pinBoxes.slice(0, -1)).some(o => gx + p.hx > o.left && gx - p.hx < o.right && gy + p.hy > o.top && gy - p.hy < o.bottom)) { gx = x; gy = y; PG[p.id] = { from: [x, y], to: [x, y], t0: nowP - 1e3 }; }
+        p.el.style.transform = 'translate(' + gx + 'px,' + gy + 'px) translate(-50%,-50%) scale(' + p.scale + ')'; }
     }
     this.uiBoxes = this.uiBoxes.concat(pinBoxes);
   }
@@ -2089,7 +2122,7 @@ class Component extends DCLogic {
         // Se estira al subir y se encoge al caer.
         if (fly && G.userData.rig) G.userData.rig.scale.set(0.95 - 0.4 * str, 1.06 + str, 0.95 - 0.4 * str); this.figPost(G, P);
         if (!inRoom) { this.bubState = null; if (bub) bub.style.opacity = 0; }
-        else if (bub) { const v = G.position.clone(); v.y += 2.3 * G.scale.y; v.project(this.cam); const on = gs.p >= 1 && gk === rk && v.z < 1 && s.tut == null && !(oc && small); const msg = this.cheer && t - this.cheer < 3.5 ? (this.cheerMsg || '¡Bien!') : this.say(role, gk);
+        else if (bub) { const v = (gs.p >= 1 ? tp : G.position).clone(); v.y += 2.3 * (gs.p >= 1 ? base : G.scale.y); v.project(this.cam); const on = gs.p >= 1 && gk === rk && v.z < 1 && s.tut == null && !(oc && small); const msg = this.cheer && t - this.cheer < 3.5 ? (this.cheerMsg || '¡Bien!') : this.say(role, gk);
           this.bubState = { on, msg, ax: (v.x + 1) / 2 * window.innerWidth, ay: (1 - v.y) / 2 * window.innerHeight }; } }
       // El personaje anterior se despide con un salto hacia arriba.
       if (gs.exit) { const X = gs.exit, E = X.G, a = (t - X.t0) / 0.6;
