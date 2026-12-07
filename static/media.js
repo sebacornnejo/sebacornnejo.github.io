@@ -32,13 +32,39 @@ const painted = new Promise((resolve) => {
 });
 
 const poster = document.querySelector(".page-backdrop[data-animation-src]");
+const openingArt = document.querySelector("img[data-home-hero]");
+let lastScroll = -Infinity;
+const recordScroll = () => { lastScroll = performance.now(); };
+
 if (poster) {
+  if (openingArt) window.addEventListener("scroll", recordScroll, { passive: true });
   painted.then(async () => {
     const cursorImage = matchMedia("(hover: hover) and (pointer: fine)").matches
       && document.querySelector("#bee img");
     await Promise.allSettled([poster.decode(), cursorImage && cursorImage.decode()]);
+    if (openingArt && !openingArt.complete) {
+      let cap;
+      const deadline = new Promise(resolve => { cap = setTimeout(resolve, 450); });
+      await Promise.race([openingArt.decode().catch(() => {}), deadline]);
+      clearTimeout(cap);
+    }
     whenIdle(loadBackdrop);
   });
+}
+
+function replacePoster(animation) {
+  const deadline = performance.now() + 700;
+  const swap = () => {
+    const now = performance.now();
+    const quiet = lastScroll + 140 - now;
+    if (quiet > 0 && now < deadline) {
+      setTimeout(swap, Math.min(quiet, deadline - now));
+      return;
+    }
+    if (openingArt) window.removeEventListener("scroll", recordScroll);
+    poster.replaceWith(animation);
+  };
+  whenIdle(swap);
 }
 
 async function loadBackdrop() {
@@ -52,12 +78,13 @@ async function loadBackdrop() {
     try {
       animation.src = source;
       await animation.decode();
-      whenIdle(() => poster.replaceWith(animation));
+      replacePoster(animation);
       return;
     } catch {
       // Keep the first frame visible while trying the original animation.
     }
   }
+  if (openingArt) window.removeEventListener("scroll", recordScroll);
 }
 
 function loadImage(media, viewport) {
@@ -83,6 +110,7 @@ function loadImage(media, viewport) {
 
 const canObserve = typeof IntersectionObserver === "function";
 const lazyImages = "image[data-media-src], img[data-media-src]";
+const imageLookahead = { rootMargin: "280px 0px 560px" };
 
 function loadVisibleImages(entries, observer) {
   for (const { target, isIntersecting, boundingClientRect } of entries) {
@@ -94,7 +122,7 @@ function loadVisibleImages(entries, observer) {
 }
 
 const imageObserver = canObserve && new IntersectionObserver(loadVisibleImages, {
-  rootMargin: "280px 0px",
+  ...imageLookahead,
   scrollMargin: "0px 120px",
 });
 const carouselObserver = canObserve && !("scrollMargin" in IntersectionObserver.prototype) &&
@@ -108,7 +136,7 @@ const carouselObserver = canObserve && !("scrollMargin" in IntersectionObserver.
         stripObserver.observe(image.closest("svg") || image);
       }
     }
-  }, { rootMargin: "280px 0px" });
+  }, imageLookahead);
 
 // This deferred script runs after parsing, so cover requests can start before paint.
 for (const image of document.querySelectorAll(lazyImages)) {

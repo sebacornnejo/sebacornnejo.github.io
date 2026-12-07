@@ -37,6 +37,22 @@ body.portfolio-page {
 .portfolio-page .loader-finished {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
+}
+
+[data-page="home"] .loader-wrapper {
+  transition: opacity .4s ease-in-out, visibility 0s linear .4s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-home-hero] {
+    transition: opacity .42s ease-out, transform .42s ease-out;
+  }
+  [data-home-hero].hero-awaiting {
+    opacity: 0;
+    transform: translateY(.85rem);
+    transition: none;
+  }
 }
 
 .portfolio-page .loader-inner {
@@ -53,7 +69,7 @@ body.portfolio-page {
 .portfolio-page .tag {
   opacity: 1;
   transform: none;
-  transition: opacity 1s, transform 1s;
+  transition: opacity .64s ease-out, transform .64s ease-out;
 }
 
 .portfolio-page .tag.reveal-pending {
