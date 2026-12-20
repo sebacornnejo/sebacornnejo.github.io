@@ -33,6 +33,11 @@
   scroll-margin-top: max(5rem, 9vw);
 }
 
+/* The entrance offset would otherwise be included in the anchor position. */
+.portfolio-page .tag[id]:target.reveal-pending {
+  transform: none;
+}
+
 .project-section-title {
   margin: 0;
   padding: .55em .7em;
@@ -265,6 +270,36 @@
   margin: 0;
   color: inherit;
   text-align: center;
+}
+
+.project-trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-trio .project-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-trio .chart-cover {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+}
+
+.project-trio .chart-action {
+  margin-top: auto;
+}
+
+#agent-skills .project-panel > a {
+  margin-top: auto;
+  padding-top: .75rem;
+  align-self: flex-start;
+}
+
+@media (max-width: 860px) {
+  .project-trio { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 767px) {

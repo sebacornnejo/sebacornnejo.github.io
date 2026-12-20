@@ -20,7 +20,7 @@
 <script src="/static/signoff.js" defer></script>
 <link rel="stylesheet" href="/static/site.css?v=deb160d1b614">
 <link rel="stylesheet" href="/static/mobile.css?v=ab351487395e" media="(max-width: 767px)">
-<link rel="stylesheet" href="/static/general-projects.css?v=b0614185ca43">
+<link rel="stylesheet" href="/static/general-projects.css?v=27272095ad4f">
 <script src="/static/chart-dialog.js?v=72478c68aecb" defer></script>
 <script src="/static/page-motion.js?v=49365fe6cd20" defer></script>
 <script src="/static/media.js?v=b49a3bc4fe01" defer></script>
@@ -116,6 +116,7 @@
     <nav class="tag project-jumps" aria-label="On this page">
         <a href="#consulting">Consulting</a>
         <a href="#in-development">In development</a>
+        <a href="#agent-skills">Agent skills</a>
         <a href="#interactive-examples">Interactive examples</a>
     </nav>
 
@@ -154,18 +155,17 @@
 
     <section id="in-development" class="tag general-projects" aria-labelledby="development-title">
         <h2 id="development-title" class="project-section-title"><span aria-hidden="true">&gt;_</span> In development</h2>
-        <div class="project-grid">
+        <div class="project-grid project-trio">
             <article class="project-panel project-preview">
                 <a class="chart-cover" href="/portfoliog/sala-del-oleaje/" target="_blank" rel="noopener">
                     <img src="/static/covers/sala-del-oleaje.webp" width="1366" height="820" loading="lazy" decoding="async"
                         alt="Isometric lighthouse museum room with four guides gathered around a model lighthouse.">
+                    <div class="project-preview-copy">
+                        <h3>Sala del Oleaje</h3>
+                        <p>Change the wind in a wave tank, read a buoy record and follow swell across an ocean. This interactive lighthouse museum for PlayaConCiencia also runs offline.</p>
+                    </div>
                     <span class="chart-action"><span aria-hidden="true">&gt;_</span> Open the test version ↗</span>
                 </a>
-                <div class="project-preview-copy">
-                    <h3>Sala del Oleaje</h3>
-                    <p>An interactive lighthouse museum for PlayaConCiencia. Visitors can change the wind in a wave tank, read a buoy record and follow swell across an ocean. Each room starts with something they can try for themselves.</p>
-                    <p>Test version, still in development. It opens in a new tab and also runs offline. Later it will live on the PlayaConCiencia website.</p>
-                </div>
             </article>
             <article class="project-panel project-preview">
                 <img src="/static/covers/marea-dock.webp" width="1440" height="900" loading="lazy" decoding="async"
@@ -174,6 +174,35 @@
                     <h3>MAREA</h3>
                     <p>An independent game about observing the ocean. It begins on a Patagonian pier, where you collect water and plankton, check what you measured and keep a field notebook. The missions grow out of real sampling methods.</p>
                 </div>
+            </article>
+            <article class="project-panel project-preview">
+                <img src="/static/covers/robinson-crusoe.jpg" width="1280" height="720" loading="lazy" decoding="async"
+                    alt="The waterfront of San Juan Bautista and Cumberland Bay in the Unity prototype.">
+                <div class="project-preview-copy">
+                    <h3>Robinson Crusoe digital twin</h3>
+                    <p>Explore the coast of Robinson Crusoe and Santa Clara in 3D, from the streets of San Juan Bautista to the seabed. The model uses open data and marks which features come from measurements and which had to be inferred.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="agent-skills" class="tag general-projects" aria-labelledby="agent-skills-title">
+        <h2 id="agent-skills-title" class="project-section-title"><span aria-hidden="true">&gt;_</span> Agent skills on GitHub</h2>
+        <div class="project-grid project-trio">
+            <article class="project-panel">
+                <h3>Ocean Paper Reader</h3>
+                <p>Start with a claim in a marine science paper. Trace it to the figure and methods behind it, then keep reading notes linked to the original pages.</p>
+                <a href="https://github.com/sebacornnejo/ocean-paper-reader" target="_blank" rel="noopener" aria-label="Ocean Paper Reader on GitHub">View on GitHub ↗</a>
+            </article>
+            <article class="project-panel">
+                <h3>Ocean Science Communicator</h3>
+                <p>Take the same finding to a classroom, a newsroom or a public meeting. Adapt the language and format to the audience while keeping the evidence and its limits in view.</p>
+                <a href="https://github.com/sebacornnejo/ocean-science-communicator" target="_blank" rel="noopener" aria-label="Ocean Science Communicator on GitHub">View on GitHub ↗</a>
+            </article>
+            <article class="project-panel">
+                <h3>Butter Party Visual Grammar</h3>
+                <p>What can a record sleeve teach us about drawing a research vessel? A visual guide to the loose lines, independent patches of colour and open space of Bread &amp; Butter’s <em>Butter Party</em>.</p>
+                <a href="https://github.com/sebacornnejo/butter-party-visual-grammar" target="_blank" rel="noopener" aria-label="Butter Party Visual Grammar on GitHub">View on GitHub ↗</a>
             </article>
         </div>
     </section>
