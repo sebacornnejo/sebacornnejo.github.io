@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ocean Atlas: similar waters, distant places</title>
+<meta name="description" content="An interactive atlas of oceanographic likeness. Choose a region and find out where else the sea has similar climatological conditions.">
+<link rel="alternate" hreflang="es" href="https://sebacornnejo.github.io/portfolioa/notes/atlas/">
+<link rel="alternate" hreflang="en" href="https://sebacornnejo.github.io/portfolioa/notes/atlas/en/">
+<link rel="icon" href="/static/portfolio/Avatar1-small.ico">
+<link rel="preload" href="../fuentes/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../atlas.css">
+<link rel="preload" href="../datos/atlas.json" as="fetch" type="application/json" crossorigin>
+<script src="../idioma/en.js" defer></script>
+<script src="../atlas.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#mapa">Go to the atlas</a>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+<filter id="brush" x="-8%" y="-20%" width="116%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<header class="obi">
+  <a class="mark" href="#portada" aria-label="Ocean Atlas, top of the page">Ocean<br>Atlas</a>
+  <nav aria-label="Sections"><a href="#mapa">Map</a><a href="#huella">Fingerprint</a><a href="#orbitas">Orbits</a><a href="#metodo">Method</a></nav>
+  <p class="lang"><a href="../" hreflang="es" lang="es" aria-label="Versión en español">ES</a><span aria-current="true">EN</span></p>
+  <a class="back" href="/portfolioa/#ocean-notes"><span>Ocean notes</span> <i aria-hidden="true">←</i></a>
+</header>
+
+<main>
+<section class="cover" id="portada">
+  <h1><span class="l1"><span>similar</span> <span>waters</span></span><span class="sr">, </span><span class="l2"><span>distant</span> <span>places</span></span></h1>
+  <div class="standfirst">
+    <p>Two regions can lie half a planet apart and share the same kind of sea. <em>Choose one and look for its relatives.</em></p>
+    <a class="go" href="#mapa">Open the atlas <span aria-hidden="true">↓</span></a>
+  </div>
+  <svg class="scene" viewBox="0 0 1300 520" role="img" aria-label="Two distant islands, joined by a loose rope, over two identical patches of water.">
+    <defs><path id="agua" d="M6 22C38 6 92 14 142 9S250 2 296 8 330 22 296 30 214 32 170 40 74 46 30 42-14 32 6 22Z"/></defs>
+    <g transform="translate(884 -128) scale(1.24)">
+      <g class="patch">
+        <path fill="#d3d480" d="M92 262C104 226 124 200 142 204S170 236 196 246 246 268 262 284 214 300 166 298 82 296 92 262Z"/>
+        <path fill="#e8dfd2" d="M58 290C68 270 92 268 98 280S78 302 62 302 52 300 58 290Z"/>
+        <use href="#agua" fill="#c2deee" transform="translate(-4 332)"/><use href="#agua" fill="#76b9b1" transform="translate(18 306)"/>
+      </g>
+      <g class="ink">
+        <path stroke-width="1.9" d="M34 303C48 301 56 293 66 283 74 275 80 277 88 264 98 246 106 220 121 197 127 188 132 190 138 201 144 214 150 216 157 214 167 212 170 226 178 236 186 245 193 240 201 249 212 262 222 260 233 268 246 279 260 294 291 301"/>
+        <path stroke-width="1.1" d="M121 199C118 222 126 234 119 252M140 206C147 226 143 240 153 256M178 238C176 250 184 262 181 274M96 262C101 268 99 276 105 283"/>
+        <path stroke-width="1.6" d="M12 306C70 303 118 308 176 305 232 303 282 308 322 304"/>
+        <path stroke-width="1.2" d="M22 374C58 362 88 360 82 374 76 388 120 384 160 374 196 366 226 366 220 378M250 346C276 340 300 342 296 350"/>
+      </g>
+    </g>
+    <g transform="translate(-330 -112) scale(1.16)">
+      <g class="patch">
+        <path fill="#d3d480" d="M438 438C452 418 480 416 500 410S548 420 566 436 540 452 506 450 426 454 438 438Z"/>
+        <use href="#agua" fill="#c2deee" transform="translate(372 480) scale(.8)"/><use href="#agua" fill="#76b9b1" transform="translate(390 459) scale(.8)"/>
+      </g>
+      <g class="ink">
+        <path stroke-width="1.7" d="M404 455C416 452 424 440 437 436 446 424 462 429 472 420 484 408 499 412 509 410 526 408 536 419 548 424 562 429 570 442 584 445 594 447 600 453 612 455"/>
+        <path stroke-width="1" d="M452 432C459 436 457 443 464 448M522 414C526 424 535 428 536 438"/>
+        <path stroke-width="1.4" d="M388 458C444 455 520 460 628 456"/>
+        <path stroke-width="1.4" d="M497 411L500 380M511 410L508 380M497 380H512M500 380C499 372 509 372 508 380M504 373V367M516 372L524 369M517 377L526 378"/>
+        <path stroke-width="1.2" d="M414 516C444 506 468 506 462 518 456 528 494 526 528 518 556 512 580 512 576 520"/>
+      </g>
+    </g>
+    <g class="patch"><path fill="#f4e4a2" d="M560 84C608 54 692 50 736 72S722 114 676 120 588 132 556 122 538 98 560 84Z"/></g>
+    <g class="ink">
+      <path stroke-width="1.5" transform="translate(284 -268)" d="M500 392C516 372 538 366 558 372 564 350 592 332 614 340 622 342 624 352 616 358M614 342C640 314 686 320 692 344 694 354 686 360 678 356"/>
+      <path stroke-width="1.7" class="cord" pathLength="1" d="M926 249C868 296 806 318 752 296 700 274 706 214 746 220 790 228 778 298 716 316 638 338 566 316 520 250 490 206 442 198 436 234 432 270 486 274 490 236 496 190 436 160 388 182 326 212 288 276 262 326"/>
+    </g>
+  </svg>
+  <p class="caption side">Two islands, the same water. Drawing not to scale.</p>
+</section>
+
+<section class="page" id="mapa" aria-labelledby="t-mapa">
+  <h2 id="t-mapa" class="sr">Map of likeness</h2>
+  <div class="question">
+    <div class="ask" role="group" aria-label="Question to the atlas">
+      <span>Where else is the ocean like <span id="a"></span></span>
+      <span class="field one"><label class="sr" for="region">Region</label><select id="region"></select></span>
+      <span>in its</span>
+      <span class="field two"><label class="sr" for="modo">Kind of likeness</label><select id="modo">
+        <option value="estado">conditions</option>
+        <option value="ciclo">seasonal cycle</option>
+        <option value="fase">cycle, in any month</option>
+      </select></span>
+      <span>more than</span>
+      <span class="field three"><label class="sr" for="lejos">Minimum distance</label><select id="lejos">
+        <option value="0">0 km</option><option value="1000">1,000 km</option><option value="3000" selected>3,000 km</option><option value="6000">6,000 km</option><option value="10000">10,000 km</option>
+      </select></span><span>away?</span>
+    </div>
+    <ol class="paths" id="paths" aria-label="Questions to begin with"></ol>
+  </div>
+
+  <div class="timebar">
+    <div class="months" id="months" role="radiogroup" aria-label="Time of the climatological year"></div>
+    <button class="choice" id="play" aria-pressed="false">Play the year</button>
+  </div>
+
+  <div class="mapscroll" id="mapscroll" tabindex="0" role="region" aria-label="Map. On small screens it scrolls sideways.">
+    <div class="mapbox" id="mapbox">
+      <svg id="land" aria-hidden="true"></svg>
+      <svg id="map" role="img" aria-labelledby="maptitle"><title id="maptitle">Map of the ocean with one mark per region</title></svg>
+    </div>
+  </div>
+
+  <div class="orderbar">
+    <label for="orden">Order and colour by</label>
+    <select id="orden"></select>
+    <span id="familybox" hidden><span aria-hidden="true">in</span> <input id="kfam" aria-label="Number of families" type="range" min="2" max="6" value="5"> <output id="kout"></output></span>
+    <span id="scale" class="scale"></span>
+  </div>
+  <figure class="swarmfig">
+    <svg id="swarm" role="img" aria-labelledby="swarmtitle"><title id="swarmtitle">The same regions, ordered by the chosen variable</title></svg>
+    <input id="lens" class="lens" type="range" min="0" max="1000" value="0" aria-label="Lens: slides along the axis and lights up on the map the regions inside it">
+    <figcaption class="caption" id="lensout" aria-live="polite"></figcaption>
+    <p class="caption" id="absent"></p>
+  </figure>
+
+  <article class="kin" aria-labelledby="kin-name">
+    <div class="kin-head">
+      <h3 class="kin-name" id="kin-name"></h3>
+      <div><p class="tag" id="kin-cat"></p><p id="kin-meta"></p></div>
+    </div>
+    <p class="kin-title"><span id="kin-title"></span> <small>The smaller the number, the more alike. <span class="wide">The small line is its year, seen as an orbit.</span></small></p>
+    <ol id="kin-list"></ol>
+    <p class="caption" id="kin-note"></p>
+  </article>
+
+  <details class="weights"><summary>Choose which variables count</summary>
+    <div id="vars" role="group" aria-label="Variables included in the likeness"></div>
+    <p>Remove a variable and see whether the relatives change. If they change a lot, the likeness depended on it. Families and the plane of the orbits always use all six.</p>
+  </details>
+  <p class="sr" id="live" aria-live="polite"></p>
+</section>
+
+<section class="page" id="huella" aria-labelledby="t-huella">
+  <h2 id="t-huella">ocean fingerprint</h2>
+  <div class="intro">
+    <p>Colour marks the <strong>annual mean</strong>. The line shows <strong>how it changes month by month</strong>. Two seas can share the stain and not the drawing, or the other way round.</p>
+    <div><p class="pair" id="pair"></p><p class="caption" id="lag"></p></div>
+  </div>
+  <p class="when" id="when" aria-live="off"></p>
+  <div class="prints" id="prints"></div>
+  <p class="caption" id="prints-note"></p>
+  <details class="table"><summary>See the monthly values</summary><div class="tablewrap" id="table" tabindex="0" role="region" aria-label="Table of monthly values"></div></details>
+</section>
+
+<section class="page field-olive" id="orbitas" aria-labelledby="t-orbitas">
+  <h2 id="t-orbitas">the year is an orbit</h2>
+  <figure><svg id="orbit" class="art" viewBox="0 0 1240 620" role="img" aria-label="Environmental plane: each dot is a region and each line, the path of its twelve months"></svg></figure>
+  <div class="columns" id="orbit-text"></div>
+  <p class="caption" id="orbit-note"></p>
+</section>
+
+<section class="page" id="metodo" aria-labelledby="t-metodo">
+  <h2 id="t-metodo">how it was made</h2>
+  <div class="intro">
+    <p>The atlas describes typical conditions at the sea surface. It does not follow trends, extreme events or particular years.</p>
+    <p>Two regions that look alike here do not necessarily hold the same organisms or the same ecosystem.</p>
+  </div>
+  <div class="refs">
+    <details class="wide" open><summary>Variables, sources and periods</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Table of sources"><table>
+      <thead><tr><th scope="col">Variable</th><th scope="col">Product</th><th scope="col">Type</th><th scope="col">Resolution</th><th scope="col">Period</th></tr></thead><tbody>
+      <tr><td>Sea surface temperature, °C</td><td>NOAA OISST v2.1, monthly climatology</td><td>Analysis of satellite and in situ measurements</td><td>0.25°</td><td>1991–2020</td></tr>
+      <tr><td>Sea surface salinity</td><td>GLORYS12V1, monthly climatology, first level (0.5 m)</td><td>Reanalysis (model with assimilated observations)</td><td>0.083°</td><td>1993–2016</td></tr>
+      <tr><td>Mean current, m/s</td><td>GLORYS12V1, same dataset</td><td>Reanalysis; derived value</td><td>0.083°</td><td>1993–2016</td></tr>
+      <tr><td>Mixed layer, m</td><td>GLORYS12V1, same dataset (density criterion)</td><td>Reanalysis</td><td>0.083°</td><td>1993–2016</td></tr>
+      <tr><td>Significant wave height, m</td><td>WAVERYS, monthly climatology</td><td>Wave reanalysis</td><td>0.2°</td><td>from 1993 to 2020 or 2021 (the metadata disagree)</td></tr>
+      <tr><td>Chlorophyll-a, mg/m³</td><td>Copernicus-GlobColour, daily climatology, median</td><td>Satellite observation</td><td>4 km</td><td>1998–2018</td></tr>
+      </tbody></table></div></details>
+    <div class="cols">
+    <details open><summary>How likeness is measured</summary>
+      <p>Current, chlorophyll and mixed layer are turned into a logarithmic scale. A difference of 0 would mean two identical seas; a difference of 1, that they stand one standard deviation apart per variable.</p>
+      <p><strong>Conditions.</strong> Each variable is centred on its median and divided by its spread. The scale is linear up to two deviations and logarithmic beyond, so that nearly fresh seas such as the Baltic do not decide everything. A last adjustment evens out the variance between regions: on average, each variable accounts for 13% to 18% of the difference. <span id="sigma"></span></p>
+      <p><strong>Seasonal cycle.</strong> It compares how far each month departs from the annual mean of its region. These anomalies have their own scale, and each variable accounts for 14% to 18%. <span id="sigma-cycle"></span></p>
+      <p>With the option <strong>in any month</strong>, the atlas tries the twelve possible shifts, where data allow, and chooses a single one for all variables. It does not assume six months between hemispheres. This is a simplification: different variables may respond with different delays.</p>
+      <p>The difference is the square root of the mean of the squared differences. All candidates are compared on the same variables: those of the chosen region. A region that lacks any of them is left out of the list. At least four variables are needed, or all the chosen ones if they are fewer than four.</p></details>
+    <details open><summary>How much depends on the method</summary>
+      <p>Relatives change if the rules change. We measured it in the 180 regions with all six variables. When one is removed, on average 65% to 87% of the first five beyond 3,000 km remain in the annual mean, 63% to 89% in the cycle and 55% to 83% in any month.</p>
+      <p>In the annual mean, central Patagonia and the North Sea head each other’s list, whichever of the six variables is removed. That does not hold for their seasonal cycle: there they are much less alike, even when it is shifted.</p>
+      <p>When not even the closest region falls within the most similar tenth of the pairs with complete data, the atlas says so: “least different”. That limit is computed for each month and for the chosen variables.</p>
+      <p>The first version of this note, from 22 December 2026, gave more weight to salinity and chlorophyll in the conditions, and to the mixed layer in the cycle. It was corrected the next day.</p></details>
+    <details open><summary>Comparison with other sources</summary>
+      <p><strong>Salinity.</strong> Compared with the World Ocean Atlas 2023, which is based on measurements, the correlation over 197 regions is 0.99 and the median absolute difference, 0.06. The largest gaps are in the Río de la Plata (about 6 units), several Arctic seas (up to 3.6) and the Red Sea and Persian Gulf (just over 1).</p>
+      <p><strong>Waves.</strong> Compared with <a href="https://doi.org/10.5285/47140d618dcc40309e1edbca7e773478">ESA CCI satellite altimetry</a> for 2000, 2005, 2010 and 2015, the correlation of annual means over 184 regions is 0.99, and that of the cycles, 0.97. The atlas gives waves about 0.1 m lower, and about 0.5 m lower in enclosed seas such as the Gulf of Finland and the Ligurian Sea. WAVERYS assimilates part of those data, so the comparison is not fully independent.</p>
+      <p id="contraste"><strong>Temperature and mixed layer.</strong> Compared with the <a href="https://doi.org/10.1002/2017GL073426">climatology of Argo floats</a> over the 130 regions it covers all year. Argo takes few measurements in shallow water. Temperature agrees: a correlation of 0.999 and a median absolute difference of 0.2 °C. The mixed layer ranks the regions in a similar way (0.95 in the annual mean and 0.96 in the cycle, on a logarithmic scale), but in the atlas it is about 30% shallower. Part of that gap may come from how each product defines the limit of the layer.</p>
+      <p>Current and chlorophyll had no external comparison.</p>
+      <p>In the Río de la Plata the mixed layer stays at 8.3 m all year, probably because of the model's limit in such shallow water.</p>
+      <p>The products do not cover identical periods. When regions are compared with each other the effect should be small next to the spatial contrasts, although we did not measure it. Polar areas, where sea ice changed the most, call for more caution.</p></details>
+    <details open><summary>How a region is averaged</summary>
+      <p>Each product is brought to a 0.25° grid. The regional mean weights each cell by its area, by the fraction inside the polygon and by the fraction of ocean. If less than half of the region has data in a month, that month stays empty: it is not filled in. This happens with chlorophyll in the polar night and with waves under sea ice.</p>
+      <p>The annual mean weights each month by its number of days and needs at least nine months; with fewer it would describe a season, not a year. The fingerprint shows arithmetic means. Likeness averages the months after transforming them, so logarithmic variables may show small differences between the two.</p>
+      <p><strong>Current.</strong> The product offers the mean components of the vector. The atlas uses the speed of that mean current, which is lower than the mean speed of the water where the flow reverses or eddies abound.</p>
+      <p><strong>Chlorophyll.</strong> It is averaged on a logarithmic scale, so the result is a geometric mean. Each month is represented by day 15 of the daily climatology, computed with an 11-day window. Near the coast and in turbid water, the satellite may overestimate it.</p></details>
+    <details open><summary>Families and orbits</summary>
+      <p>Families come from Ward hierarchical clustering of the annual means. The 18 polar regions without a complete year take no part in that step. Each region is then assigned to the nearest centre with the variables it has, and the same rule is applied to every month. This shows which regions change family during the year. <span id="silh"></span></p>
+      <p>The plane of the orbits is a principal component analysis of the complete months. It sums up six variables in two axes, so two dots that are close in the drawing may differ in what the plane does not show. The list of relatives always uses all active variables, not the drawing.</p></details>
+    <details open><summary>Regions, limits and names</summary>
+      <p>There are 198 regions, and some overlap. Almost all islands are represented by their exclusive economic zone, which is an approximation of their waters; Iceland, the Faroe Islands and the Aleutian Islands, by their large marine ecosystem. Yaganes is a circle with a radius of 110 km, and Burdwood Bank, the area shallower than 200 m in that sector. The large oceanic regions average diverse environments.</p>
+      <p>Distances run from edge to edge, in steps of 250 km.</p>
+      <p>The map shows the cells used in the calculation, not legal limits. Names and outlines do not express a position on sovereignty. There are overlapping claims over the Falkland Islands (Malvinas), South Georgia and the South Sandwich Islands.</p>
+      <p>Small protected areas are not included because the products do not resolve them. Regions such as Ningaloo, Kermadec or the Humboldt Archipelago have few cells, and the atlas says so.</p></details>
+    <details open><summary>Credits and licences</summary>
+      <p>Generated using E.U. Copernicus Marine Service Information: physics <a href="https://doi.org/10.48670/moi-00021">10.48670/moi-00021</a>, waves <a href="https://doi.org/10.48670/moi-00022">10.48670/moi-00022</a>, ocean colour <a href="https://doi.org/10.48670/moi-00281">10.48670/moi-00281</a>. Temperature: <a href="https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html">NOAA OISST v2.1</a>, NOAA PSL.</p>
+      <p>Calculation limits: <a href="https://marineregions.org/">Marine Regions</a>, Flanders Marine Institute (IHO Sea Areas v3, <a href="https://doi.org/10.14284/323">10.14284/323</a>; economic zones v12, <a href="https://doi.org/10.14284/632">10.14284/632</a>; Longhurst provinces); Large Marine Ecosystems, NOAA; CCAMLR; CAPAD 2024, Commonwealth of Australia; NOAA MPA Inventory; SUBPESCA and Ministry of the Environment, Chile; Department of Conservation, New Zealand; centre of Yaganes, © OpenStreetMap contributors. Coastlines and 200 m bathymetry: Natural Earth.</p>
+      <p>Visual direction inspired by the sleeve of <em>Butter Party</em>, Bread &amp; Butter, ALFA, 1981, and by the 2016 redesign of <em>Creative Review</em> magazine. The idea of an explorable swarm linked to a map comes from the <a href="https://visquill.com/gallery/life-expectancy">VisQuill gallery</a>. The design and code of this atlas are original.</p>
+      <p>Typefaces: <a href="../fuentes/OFL-Sofia-Sans.txt">Sofia Sans Extra Condensed</a> and <a href="../fuentes/OFL-Literata.txt">Literata</a>, under the SIL Open Font License.</p>
+      <p>The <a href="../proceso/LEEME.md">processing programs</a> (guide in Spanish) make it possible to repeat the calculation.</p></details>
+    </div>
+  </div>
+  <p class="links"><a href="/portfolioa/#ocean-notes">← Back to the portfolio</a><a href="#mapa">Back to the map ↑</a></p>
+</section>
+</main>
+<noscript><p class="noscript">This atlas needs JavaScript to draw the maps.</p></noscript>
+</body>
+</html>

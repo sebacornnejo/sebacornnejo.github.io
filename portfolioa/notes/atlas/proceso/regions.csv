@@ -1,199 +1,199 @@
-id|name|cat|basin|src|key|clip
-hum-norte|Humboldt: Perú|surgencia|Pacífico Sur|lme|13|-18.3,-3
-hum-chile-n|Humboldt: norte de Chile|surgencia|Pacífico Sur|lme|13|-30,-18.3
-hum-chile-c|Humboldt: centro-sur de Chile|surgencia|Pacífico Sur|lme|13|-42,-30
-patagonia-pac|Patagonia pacífica|margen|Pacífico Sur|lme|13|-56,-42
-cal-baja|Corriente de California: Baja California|surgencia|Pacífico Norte|lme|3|20,32.5
-cal-centro|Corriente de California: central|surgencia|Pacífico Norte|lme|3|32.5,42
-cal-norte|Corriente de California: norte|surgencia|Pacífico Norte|lme|3|42,51
-can-norte|Canarias: Marruecos y Sahara|surgencia|Atlántico Norte|lme|27|21,37
-can-sur|Canarias: Mauritania y Senegal|surgencia|Atlántico Norte|lme|27|8,21
-ben-norte|Benguela norte|surgencia|Atlántico Sur|lme|29|-26,-14
-ben-sur|Benguela sur|surgencia|Atlántico Sur|lme|29|-38,-26
-iberia|Margen ibérico|surgencia|Atlántico Norte|lme|25|
-somalia|Corriente de Somalia|surgencia|Índico|lme|31|
-arabia-lh|Surgencia de Arabia (Omán y Yemen)|surgencia|Índico|lh|ARAB|
-guinea|Corriente de Guinea|surgencia|Atlántico Sur|lme|28|
-patag-norte|Plataforma patagónica norte|margen|Atlántico Sur|lme|14|-42,-34
-patag-centro|Plataforma patagónica central|margen|Atlántico Sur|lme|14|-48,-42
-patag-sur|Plataforma patagónica sur|margen|Atlántico Sur|lme|14|-56,-48
-brasil-sur|Plataforma del sur de Brasil|margen|Atlántico Sur|lme|15|
-brasil-este|Plataforma del este de Brasil|margen|Atlántico Sur|lme|16|
-brasil-norte|Plataforma del norte de Brasil|margen|Atlántico Norte|lme|17|
-centroam|Margen pacífico centroamericano|margen|Pacífico Norte|lme|11|
-agulhas|Corriente de Agulhas|margen|Índico|lme|30|
-alaska|Golfo de Alaska|margen|Pacífico Norte|lme|2|
-eeuu-ne|Plataforma del noreste de EE. UU.|margen|Atlántico Norte|lme|7|
-eeuu-se|Plataforma del sureste de EE. UU.|margen|Atlántico Norte|lme|6|
-escocesa|Plataforma de Nueva Escocia|margen|Atlántico Norte|lme|8|
-terranova|Labrador y Terranova|margen|Atlántico Norte|lme|9|
-celta|Plataforma celta y Vizcaya|margen|Atlántico Norte|lme|24|
-kuroshio|Corriente de Kuroshio|margen|Pacífico Norte|lme|49|
-oyashio|Corriente de Oyashio|margen|Pacífico Norte|lme|51|
-aus-norte|Plataforma del norte de Australia|margen|Índico|lme|39|
-aus-ne|Plataforma del noreste de Australia|margen|Pacífico Sur|lme|40|
-aus-ec|Plataforma del este de Australia|margen|Pacífico Sur|lme|41|
-aus-se|Plataforma del sureste de Australia|margen|Pacífico Sur|lme|42|
-aus-so|Plataforma del suroeste de Australia|margen|Índico|lme|43|
-aus-oc|Plataforma del centro-oeste de Australia|margen|Índico|lme|44|
-aus-no|Plataforma del noroeste de Australia|margen|Índico|lme|45|
-nz|Plataforma de Nueva Zelanda|margen|Pacífico Sur|lme|46|
-india-e|Margen oriental de la India|margen|Índico|lh|INDE|
-india-o|Margen occidental de la India|margen|Índico|lh|INDW|
-africa-e|Margen de África oriental|margen|Índico|lh|EAFR|
-bering-e|Mar de Bering oriental|margen|Pacífico Norte|lme|1|
-bering-o|Mar de Bering occidental|margen|Pacífico Norte|lme|53|
-aleutianas|Islas Aleutianas|isla|Pacífico Norte|lme|65|
-islandia|Islandia|isla|Atlántico Norte|lme|59|
-feroe|Islas Feroe|isla|Atlántico Norte|lme|60|
-hawai|Hawái|isla|Pacífico Norte|eez|8453|18,23.5
-baltico|Mar Báltico|mar|Atlántico Norte|lme|23|
-norte|Mar del Norte|mar|Atlántico Norte|lme|22|
-negro|Mar Negro|mar|Mediterráneo|lme|62|
-azov|Mar de Azov|mar|Mediterráneo|iho|3320|
-okhotsk|Mar de Ojotsk|mar|Pacífico Norte|lme|52|
-japon|Mar del Japón|mar|Pacífico Norte|lme|50|
-amarillo|Mar Amarillo|mar|Pacífico Norte|lme|48|
-china-e|Mar de la China Oriental|mar|Pacífico Norte|lme|47|
-china-s|Mar de la China Meridional|mar|Pacífico Norte|lme|36|
-tailandia|Golfo de Tailandia|mar|Pacífico Norte|lme|35|
-gcal|Golfo de California|mar|Pacífico Norte|lme|4|
-gmex|Golfo de México|mar|Atlántico Norte|lme|5|
-caribe|Mar Caribe|mar|Atlántico Norte|lme|12|
-rojo|Mar Rojo|mar|Índico|lme|33|
-aden|Golfo de Adén|mar|Índico|iho|4265|
-oman|Golfo de Omán|mar|Índico|iho|4267|
-persico|Golfo Pérsico|mar|Índico|iho|4266|
-bengala|Golfo de Bengala|mar|Índico|lme|34|
-andaman|Mar de Andamán|mar|Índico|iho|4274|
-laquedivas|Mar de Laquedivas|mar|Índico|iho|4269|
-alboran|Mar de Alborán|mar|Mediterráneo|iho|3324|
-balear|Mar Balear|mar|Mediterráneo|iho|3322|
-liguria|Mar de Liguria|mar|Mediterráneo|iho|3363|
-tirreno|Mar Tirreno|mar|Mediterráneo|iho|3386|
-adriatico|Mar Adriático|mar|Mediterráneo|iho|3314|
-jonico|Mar Jónico|mar|Mediterráneo|iho|3351|
-egeo|Mar Egeo|mar|Mediterráneo|iho|3315|
-med-e|Mediterráneo oriental|mar|Mediterráneo|iho|4280|
-irlanda|Mar de Irlanda|mar|Atlántico Norte|iho|2357|
-mancha|Canal de la Mancha|mar|Atlántico Norte|iho|2389|
-vizcaya|Golfo de Vizcaya|mar|Atlántico Norte|iho|2359|
-botnia|Golfo de Botnia|mar|Atlántico Norte|iho|2402|
-finlandia|Golfo de Finlandia|mar|Atlántico Norte|iho|2407|
-sanlorenzo|Golfo de San Lorenzo|mar|Atlántico Norte|iho|4290|
-labrador|Mar del Labrador|mar|Atlántico Norte|iho|4291|
-mozambique|Canal de Mozambique|mar|Índico|iho|4261|
-java|Mar de Java|mar|Pacífico Sur|iho|4338|
-banda|Mar de Banda|mar|Pacífico Sur|iho|4349|
-arafura|Mar de Arafura|mar|Pacífico Sur|iho|4347|
-timor|Mar de Timor|mar|Índico|iho|4344|
-celebes|Mar de Célebes|mar|Pacífico Norte|iho|4359|
-sulu|Mar de Sulú|mar|Pacífico Norte|iho|4358|
-filipinas|Mar de Filipinas|mar|Pacífico Norte|iho|4300|
-bismarck|Mar de Bismarck|mar|Pacífico Sur|iho|4360|
-salomon|Mar de Salomón|mar|Pacífico Sur|iho|4361|
-coral|Mar del Coral|mar|Pacífico Sur|iho|4364|
-tasman|Mar de Tasmania|mar|Pacífico Sur|iho|4365|
-bass|Estrecho de Bass|mar|Pacífico Sur|iho|4366|
-bight|Gran Bahía Australiana|mar|Índico|iho|4276|
-plata|Río de la Plata|mar|Atlántico Sur|iho|4325|
-barents|Mar de Barents|polar|Ártico|lme|20|
-kara|Mar de Kara|polar|Ártico|lme|58|
-laptev|Mar de Láptev|polar|Ártico|lme|57|
-siberia|Mar de Siberia Oriental|polar|Ártico|lme|56|
-chukchi|Mar de Chukchi y norte de Bering|polar|Ártico|lme|54|
-beaufort|Mar de Beaufort|polar|Ártico|lme|55|
-artico|Ártico central|polar|Ártico|lme|64|
-groenlandia-n|Alto Ártico canadiense|polar|Ártico|lme|66|
-hudson|Bahía de Hudson|polar|Ártico|lme|63|
-baffin|Bahía de Baffin|polar|Ártico|iho|4253|
-groenlandia|Mar de Groenlandia|polar|Ártico|lme|19|
-noruega|Mar de Noruega|polar|Atlántico Norte|lme|21|
-blanco|Mar Blanco|polar|Ártico|iho|4248|
-antartida|Margen antártico|polar|Austral|lme|61|
-antartico|Océano Austral antártico|polar|Austral|lh|ANTA|
-antartico-polar|Océano Austral polar|polar|Austral|lh|APLR|
-o-ccee|Contracorriente ecuatorial del Pacífico Norte|abierto|Pacífico Norte|lh|PNEC|
-o-peqd|Divergencia ecuatorial del Pacífico|abierto|Pacífico Sur|lh|PEQD|
-o-warm|Piscina cálida del Pacífico occidental|abierto|Pacífico Sur|lh|WARM|
-o-spsg|Giro subtropical del Pacífico Sur|abierto|Pacífico Sur|lh|SPSG|
-o-nptg|Giro tropical del Pacífico Norte|abierto|Pacífico Norte|lh|NPTG|
-o-npsw|Giro subtropical del Pacífico Norte (oeste)|abierto|Pacífico Norte|lh|NPSW|
-o-nppf|Frente polar del Pacífico Norte|abierto|Pacífico Norte|lh|NPPF|
-o-psae|Giro subártico del Pacífico (este)|abierto|Pacífico Norte|lh|PSAE|
-o-psaw|Giro subártico del Pacífico (oeste)|abierto|Pacífico Norte|lh|PSAW|
-o-natr|Giro tropical del Atlántico Norte|abierto|Atlántico Norte|lh|NATR|
-o-nase|Giro subtropical del Atlántico Norte (este)|abierto|Atlántico Norte|lh|NASE|
-o-nasw|Mar de los Sargazos|abierto|Atlántico Norte|lh|NASW|
-o-gfst|Corriente del Golfo|abierto|Atlántico Norte|lh|GFST|
-o-nadr|Deriva del Atlántico Norte|abierto|Atlántico Norte|lh|NADR|
-o-sarc|Atlántico subártico|abierto|Atlántico Norte|lh|SARC|
-o-etra|Atlántico tropical oriental|abierto|Atlántico Sur|lh|ETRA|
-o-wtra|Atlántico tropical occidental|abierto|Atlántico Norte|lh|WTRA|
-o-satl|Giro del Atlántico Sur|abierto|Atlántico Sur|lh|SATL|
-o-mons|Giros monzónicos del Índico|abierto|Índico|lh|MONS|
-o-issg|Giro subtropical del Índico Sur|abierto|Índico|lh|ISSG|
-o-sstc|Convergencia subtropical del sur|abierto|Austral|lh|SSTC|
-o-sant|Zona subantártica|abierto|Austral|lh|SANT|
-i-galapagos|Islas Galápagos|isla|Pacífico Sur|eez|8403|
-i-ascension|Isla Ascensión|isla|Atlántico Sur|eez|8379|
-i-helena|Isla Santa Elena|isla|Atlántico Sur|eez|8380|
-i-tristan|Tristán de Acuña|isla|Atlántico Sur|eez|8382|
-i-trindade|Trindade y Martim Vaz|isla|Atlántico Sur|eez|8381|
-i-malvinas|Islas Malvinas|isla|Atlántico Sur|eez|8389|
-i-georgias|Georgias del Sur y Sandwich del Sur|isla|Austral|eez|8383|
-i-bermudas|Bermudas|isla|Atlántico Norte|eez|8402|
-i-azores|Azores|isla|Atlántico Norte|eez|8361|
-i-madeira|Madeira|isla|Atlántico Norte|eez|8363|
-i-canarias|Islas Canarias|isla|Atlántico Norte|eez|8364|
-i-caboverde|Cabo Verde|isla|Atlántico Norte|eez|8362|
-i-janmayen|Jan Mayen|isla|Atlántico Norte|eez|8437|
-i-svalbard|Svalbard|isla|Ártico|eez|33181|
-i-pitcairn|Islas Pitcairn|isla|Pacífico Sur|eez|8439|
-i-polinesia|Polinesia Francesa|isla|Pacífico Sur|eez|8440|
-i-cook|Islas Cook|isla|Pacífico Sur|eez|8446|
-i-samoa|Samoa Americana|isla|Pacífico Sur|eez|8444|
-i-fiyi|Fiyi|isla|Pacífico Sur|eez|8325|
-i-caledonia|Nueva Caledonia|isla|Pacífico Sur|eez|8312|
-i-norfolk|Isla Norfolk|isla|Pacífico Sur|eez|8310|
-i-marshall|Islas Marshall|isla|Pacífico Norte|eez|8318|
-i-palaos|Palaos|isla|Pacífico Norte|eez|8315|
-i-fenix|Islas Fénix|isla|Pacífico Sur|eez|8450|
-i-clipperton|Isla Clipperton|isla|Pacífico Norte|eez|8401|
-i-reunion|La Reunión|isla|Índico|eez|8338|
-i-chagos|Archipiélago de Chagos|isla|Índico|eez|62589|
-i-cocos|Islas Cocos (Keeling)|isla|Índico|eez|8308|
-i-navidad|Isla de Navidad|isla|Índico|eez|8309|
-i-amsterdam|Ámsterdam y San Pablo|isla|Índico|eez|8386|
-i-crozet|Islas Crozet|isla|Austral|eez|8385|
-i-kerguelen|Islas Kerguelen|isla|Austral|eez|8387|
-i-principe|Islas Príncipe Eduardo|isla|Austral|eez|8384|
-i-heard|Islas Heard y McDonald|isla|Austral|eez|8388|
-i-macquarie|Isla Macquarie|isla|Austral|eez|8311|
-m-juanfernandez|Mar de Juan Fernández|amp|Pacífico Sur|chile|MAR DE JUAN FERNANDEZ|
-m-nazca|Nazca-Desventuradas|amp|Pacífico Sur|chile|NAZCA-DESVENTURADAS|
-m-rapanui|Rapa Nui|amp|Pacífico Sur|chile|RAPA NUI|
-m-motiro|Motu Motiro Hiva|amp|Pacífico Sur|chile|MOTU MOTIRO HIVA|
-m-diegoramirez|Diego Ramírez y Paso Drake|amp|Austral|chile|ISLA DIEGO RAMIREZ-PASO DRAKE|
-m-humboldt|Archipiélago de Humboldt|amp|Pacífico Sur|chile|ARCHIPIELAGO DE HUMBOLDT|
-m-burdwood|Banco Burdwood (Namuncurá)|amp|Atlántico Sur|bank||-62,-55.3,-56,-53.6
-m-yaganes|Yaganes|amp|Austral|circle||-65.0,-57.2,110
-m-papahanau|Papahānaumokuākea|amp|Pacífico Norte|noaa|MNM1|
-m-remotas|Islas remotas del Pacífico|amp|Pacífico Norte|noaa|MNM8|
-m-marianas|Fosa de las Marianas|amp|Pacífico Norte|noaa|MNM7|
-m-rose|Atolón Rose|amp|Pacífico Sur|noaa|MNM6|
-m-canyons|Cañones y montes submarinos del noreste|amp|Atlántico Norte|noaa|MNM10|
-m-monterey|Bahía de Monterey|amp|Pacífico Norte|noaa|NMS11|
-m-olympic|Costa Olímpica|amp|Pacífico Norte|noaa|NMS13|
-m-florida|Cayos de Florida|amp|Atlántico Norte|noaa|NMS4|
-m-gbr|Gran Barrera de Coral|amp|Pacífico Sur|capad|Great Barrier Reef|
-m-coral|Parque Marino del Mar del Coral|amp|Pacífico Sur|capad|Coral Sea|
-m-lordhowe|Lord Howe|amp|Pacífico Sur|capad|Lord Howe|
-m-suroeste|Esquina suroeste de Australia|amp|Índico|capad|South-west Corner|
-m-ningaloo|Ningaloo|amp|Índico|capad|Ningaloo|
-m-kimberley|Kimberley|amp|Índico|capad|Kimberley|
-m-murray|Murray|amp|Índico|capad|Murray|
-m-tasmanfr|Fractura de Tasmania|amp|Austral|capad|Tasman Fracture|
-m-kermadec|Islas Kermadec|amp|Pacífico Sur|nz|Kermadec Islands Marine Reserve|
-m-ross|Mar de Ross|amp|Austral|ccamlr|RS|
-m-orcadas|Plataforma sur de las Orcadas del Sur|amp|Austral|ccamlr|SO|
+id|name|en|cat|basin|src|key|clip
+hum-norte|Humboldt: Perú|Humboldt: Peru|surgencia|Pacífico Sur|lme|13|-18.3,-3
+hum-chile-n|Humboldt: norte de Chile|Humboldt: northern Chile|surgencia|Pacífico Sur|lme|13|-30,-18.3
+hum-chile-c|Humboldt: centro-sur de Chile|Humboldt: central and southern Chile|surgencia|Pacífico Sur|lme|13|-42,-30
+patagonia-pac|Patagonia pacífica|Pacific Patagonia|margen|Pacífico Sur|lme|13|-56,-42
+cal-baja|Corriente de California: Baja California|California Current: Baja California|surgencia|Pacífico Norte|lme|3|20,32.5
+cal-centro|Corriente de California: central|Central California Current|surgencia|Pacífico Norte|lme|3|32.5,42
+cal-norte|Corriente de California: norte|Northern California Current|surgencia|Pacífico Norte|lme|3|42,51
+can-norte|Canarias: Marruecos y Sahara|Canary Current: Morocco and Sahara|surgencia|Atlántico Norte|lme|27|21,37
+can-sur|Canarias: Mauritania y Senegal|Canary Current: Mauritania and Senegal|surgencia|Atlántico Norte|lme|27|8,21
+ben-norte|Benguela norte|Northern Benguela|surgencia|Atlántico Sur|lme|29|-26,-14
+ben-sur|Benguela sur|Southern Benguela|surgencia|Atlántico Sur|lme|29|-38,-26
+iberia|Margen ibérico|Iberian margin|surgencia|Atlántico Norte|lme|25|
+somalia|Corriente de Somalia|Somali Current|surgencia|Índico|lme|31|
+arabia-lh|Surgencia de Arabia (Omán y Yemen)|Arabian upwelling (Oman and Yemen)|surgencia|Índico|lh|ARAB|
+guinea|Corriente de Guinea|Guinea Current|surgencia|Atlántico Sur|lme|28|
+patag-norte|Plataforma patagónica norte|Northern Patagonian shelf|margen|Atlántico Sur|lme|14|-42,-34
+patag-centro|Plataforma patagónica central|Central Patagonian shelf|margen|Atlántico Sur|lme|14|-48,-42
+patag-sur|Plataforma patagónica sur|Southern Patagonian shelf|margen|Atlántico Sur|lme|14|-56,-48
+brasil-sur|Plataforma del sur de Brasil|South Brazil shelf|margen|Atlántico Sur|lme|15|
+brasil-este|Plataforma del este de Brasil|East Brazil shelf|margen|Atlántico Sur|lme|16|
+brasil-norte|Plataforma del norte de Brasil|North Brazil shelf|margen|Atlántico Norte|lme|17|
+centroam|Margen pacífico centroamericano|Pacific Central American margin|margen|Pacífico Norte|lme|11|
+agulhas|Corriente de Agulhas|Agulhas Current|margen|Índico|lme|30|
+alaska|Golfo de Alaska|Gulf of Alaska|margen|Pacífico Norte|lme|2|
+eeuu-ne|Plataforma del noreste de EE. UU.|Northeast U.S. shelf|margen|Atlántico Norte|lme|7|
+eeuu-se|Plataforma del sureste de EE. UU.|Southeast U.S. shelf|margen|Atlántico Norte|lme|6|
+escocesa|Plataforma de Nueva Escocia|Scotian Shelf|margen|Atlántico Norte|lme|8|
+terranova|Labrador y Terranova|Labrador and Newfoundland|margen|Atlántico Norte|lme|9|
+celta|Plataforma celta y Vizcaya|Celtic-Biscay shelf|margen|Atlántico Norte|lme|24|
+kuroshio|Corriente de Kuroshio|Kuroshio Current|margen|Pacífico Norte|lme|49|
+oyashio|Corriente de Oyashio|Oyashio Current|margen|Pacífico Norte|lme|51|
+aus-norte|Plataforma del norte de Australia|North Australian shelf|margen|Índico|lme|39|
+aus-ne|Plataforma del noreste de Australia|Northeast Australian shelf|margen|Pacífico Sur|lme|40|
+aus-ec|Plataforma del este de Australia|East Australian shelf|margen|Pacífico Sur|lme|41|
+aus-se|Plataforma del sureste de Australia|Southeast Australian shelf|margen|Pacífico Sur|lme|42|
+aus-so|Plataforma del suroeste de Australia|Southwest Australian shelf|margen|Índico|lme|43|
+aus-oc|Plataforma del centro-oeste de Australia|West-central Australian shelf|margen|Índico|lme|44|
+aus-no|Plataforma del noroeste de Australia|Northwest Australian shelf|margen|Índico|lme|45|
+nz|Plataforma de Nueva Zelanda|New Zealand shelf|margen|Pacífico Sur|lme|46|
+india-e|Margen oriental de la India|Eastern margin of India|margen|Índico|lh|INDE|
+india-o|Margen occidental de la India|Western margin of India|margen|Índico|lh|INDW|
+africa-e|Margen de África oriental|East African margin|margen|Índico|lh|EAFR|
+bering-e|Mar de Bering oriental|Eastern Bering Sea|margen|Pacífico Norte|lme|1|
+bering-o|Mar de Bering occidental|Western Bering Sea|margen|Pacífico Norte|lme|53|
+aleutianas|Islas Aleutianas|Aleutian Islands|isla|Pacífico Norte|lme|65|
+islandia|Islandia|Iceland|isla|Atlántico Norte|lme|59|
+feroe|Islas Feroe|Faroe Islands|isla|Atlántico Norte|lme|60|
+hawai|Hawái|Hawaii|isla|Pacífico Norte|eez|8453|18,23.5
+baltico|Mar Báltico|Baltic Sea|mar|Atlántico Norte|lme|23|
+norte|Mar del Norte|North Sea|mar|Atlántico Norte|lme|22|
+negro|Mar Negro|Black Sea|mar|Mediterráneo|lme|62|
+azov|Mar de Azov|Sea of Azov|mar|Mediterráneo|iho|3320|
+okhotsk|Mar de Ojotsk|Sea of Okhotsk|mar|Pacífico Norte|lme|52|
+japon|Mar del Japón|Sea of Japan|mar|Pacífico Norte|lme|50|
+amarillo|Mar Amarillo|Yellow Sea|mar|Pacífico Norte|lme|48|
+china-e|Mar de la China Oriental|East China Sea|mar|Pacífico Norte|lme|47|
+china-s|Mar de la China Meridional|South China Sea|mar|Pacífico Norte|lme|36|
+tailandia|Golfo de Tailandia|Gulf of Thailand|mar|Pacífico Norte|lme|35|
+gcal|Golfo de California|Gulf of California|mar|Pacífico Norte|lme|4|
+gmex|Golfo de México|Gulf of Mexico|mar|Atlántico Norte|lme|5|
+caribe|Mar Caribe|Caribbean Sea|mar|Atlántico Norte|lme|12|
+rojo|Mar Rojo|Red Sea|mar|Índico|lme|33|
+aden|Golfo de Adén|Gulf of Aden|mar|Índico|iho|4265|
+oman|Golfo de Omán|Gulf of Oman|mar|Índico|iho|4267|
+persico|Golfo Pérsico|Persian Gulf|mar|Índico|iho|4266|
+bengala|Golfo de Bengala|Bay of Bengal|mar|Índico|lme|34|
+andaman|Mar de Andamán|Andaman Sea|mar|Índico|iho|4274|
+laquedivas|Mar de Laquedivas|Laccadive Sea|mar|Índico|iho|4269|
+alboran|Mar de Alborán|Alboran Sea|mar|Mediterráneo|iho|3324|
+balear|Mar Balear|Balearic Sea|mar|Mediterráneo|iho|3322|
+liguria|Mar de Liguria|Ligurian Sea|mar|Mediterráneo|iho|3363|
+tirreno|Mar Tirreno|Tyrrhenian Sea|mar|Mediterráneo|iho|3386|
+adriatico|Mar Adriático|Adriatic Sea|mar|Mediterráneo|iho|3314|
+jonico|Mar Jónico|Ionian Sea|mar|Mediterráneo|iho|3351|
+egeo|Mar Egeo|Aegean Sea|mar|Mediterráneo|iho|3315|
+med-e|Mediterráneo oriental|Eastern Mediterranean|mar|Mediterráneo|iho|4280|
+irlanda|Mar de Irlanda|Irish Sea|mar|Atlántico Norte|iho|2357|
+mancha|Canal de la Mancha|English Channel|mar|Atlántico Norte|iho|2389|
+vizcaya|Golfo de Vizcaya|Bay of Biscay|mar|Atlántico Norte|iho|2359|
+botnia|Golfo de Botnia|Gulf of Bothnia|mar|Atlántico Norte|iho|2402|
+finlandia|Golfo de Finlandia|Gulf of Finland|mar|Atlántico Norte|iho|2407|
+sanlorenzo|Golfo de San Lorenzo|Gulf of St. Lawrence|mar|Atlántico Norte|iho|4290|
+labrador|Mar del Labrador|Labrador Sea|mar|Atlántico Norte|iho|4291|
+mozambique|Canal de Mozambique|Mozambique Channel|mar|Índico|iho|4261|
+java|Mar de Java|Java Sea|mar|Pacífico Sur|iho|4338|
+banda|Mar de Banda|Banda Sea|mar|Pacífico Sur|iho|4349|
+arafura|Mar de Arafura|Arafura Sea|mar|Pacífico Sur|iho|4347|
+timor|Mar de Timor|Timor Sea|mar|Índico|iho|4344|
+celebes|Mar de Célebes|Celebes Sea|mar|Pacífico Norte|iho|4359|
+sulu|Mar de Sulú|Sulu Sea|mar|Pacífico Norte|iho|4358|
+filipinas|Mar de Filipinas|Philippine Sea|mar|Pacífico Norte|iho|4300|
+bismarck|Mar de Bismarck|Bismarck Sea|mar|Pacífico Sur|iho|4360|
+salomon|Mar de Salomón|Solomon Sea|mar|Pacífico Sur|iho|4361|
+coral|Mar del Coral|Coral Sea|mar|Pacífico Sur|iho|4364|
+tasman|Mar de Tasmania|Tasman Sea|mar|Pacífico Sur|iho|4365|
+bass|Estrecho de Bass|Bass Strait|mar|Pacífico Sur|iho|4366|
+bight|Gran Bahía Australiana|Great Australian Bight|mar|Índico|iho|4276|
+plata|Río de la Plata|Río de la Plata|mar|Atlántico Sur|iho|4325|
+barents|Mar de Barents|Barents Sea|polar|Ártico|lme|20|
+kara|Mar de Kara|Kara Sea|polar|Ártico|lme|58|
+laptev|Mar de Láptev|Laptev Sea|polar|Ártico|lme|57|
+siberia|Mar de Siberia Oriental|East Siberian Sea|polar|Ártico|lme|56|
+chukchi|Mar de Chukchi y norte de Bering|Chukchi Sea and northern Bering|polar|Ártico|lme|54|
+beaufort|Mar de Beaufort|Beaufort Sea|polar|Ártico|lme|55|
+artico|Ártico central|Central Arctic|polar|Ártico|lme|64|
+groenlandia-n|Alto Ártico canadiense y norte de Groenlandia|Canadian High Arctic and North Greenland|polar|Ártico|lme|66|
+hudson|Bahía de Hudson|Hudson Bay|polar|Ártico|lme|63|
+baffin|Bahía de Baffin|Baffin Bay|polar|Ártico|iho|4253|
+groenlandia|Mar de Groenlandia|Greenland Sea|polar|Ártico|lme|19|
+noruega|Mar de Noruega|Norwegian Sea|polar|Atlántico Norte|lme|21|
+blanco|Mar Blanco|White Sea|polar|Ártico|iho|4248|
+antartida|Margen antártico|Antarctic margin|polar|Austral|lme|61|
+antartico|Océano Austral antártico|Antarctic Southern Ocean|polar|Austral|lh|ANTA|
+antartico-polar|Océano Austral polar|Polar Southern Ocean|polar|Austral|lh|APLR|
+o-ccee|Contracorriente ecuatorial del Pacífico Norte|North Pacific Equatorial Countercurrent|abierto|Pacífico Norte|lh|PNEC|
+o-peqd|Divergencia ecuatorial del Pacífico|Pacific equatorial divergence|abierto|Pacífico Sur|lh|PEQD|
+o-warm|Piscina cálida del Pacífico occidental|Western Pacific warm pool|abierto|Pacífico Sur|lh|WARM|
+o-spsg|Giro subtropical del Pacífico Sur|South Pacific subtropical gyre|abierto|Pacífico Sur|lh|SPSG|
+o-nptg|Giro tropical del Pacífico Norte|North Pacific tropical gyre|abierto|Pacífico Norte|lh|NPTG|
+o-npsw|Giro subtropical del Pacífico Norte (oeste)|North Pacific subtropical gyre (west)|abierto|Pacífico Norte|lh|NPSW|
+o-nppf|Frente polar del Pacífico Norte|North Pacific polar front|abierto|Pacífico Norte|lh|NPPF|
+o-psae|Giro subártico del Pacífico (este)|Pacific subarctic gyre (east)|abierto|Pacífico Norte|lh|PSAE|
+o-psaw|Giro subártico del Pacífico (oeste)|Pacific subarctic gyre (west)|abierto|Pacífico Norte|lh|PSAW|
+o-natr|Giro tropical del Atlántico Norte|North Atlantic tropical gyre|abierto|Atlántico Norte|lh|NATR|
+o-nase|Giro subtropical del Atlántico Norte (este)|North Atlantic subtropical gyre (east)|abierto|Atlántico Norte|lh|NASE|
+o-nasw|Mar de los Sargazos|Sargasso Sea|abierto|Atlántico Norte|lh|NASW|
+o-gfst|Corriente del Golfo|Gulf Stream|abierto|Atlántico Norte|lh|GFST|
+o-nadr|Deriva del Atlántico Norte|North Atlantic Drift|abierto|Atlántico Norte|lh|NADR|
+o-sarc|Atlántico subártico|Subarctic Atlantic|abierto|Atlántico Norte|lh|SARC|
+o-etra|Atlántico tropical oriental|Eastern tropical Atlantic|abierto|Atlántico Sur|lh|ETRA|
+o-wtra|Atlántico tropical occidental|Western tropical Atlantic|abierto|Atlántico Norte|lh|WTRA|
+o-satl|Giro del Atlántico Sur|South Atlantic gyre|abierto|Atlántico Sur|lh|SATL|
+o-mons|Giros monzónicos del Índico|Indian monsoon gyres|abierto|Índico|lh|MONS|
+o-issg|Giro subtropical del Índico Sur|South Indian Ocean subtropical gyre|abierto|Índico|lh|ISSG|
+o-sstc|Convergencia subtropical del sur|Southern subtropical convergence|abierto|Austral|lh|SSTC|
+o-sant|Zona subantártica|Subantarctic zone|abierto|Austral|lh|SANT|
+i-galapagos|Islas Galápagos|Galápagos Islands|isla|Pacífico Sur|eez|8403|
+i-ascension|Isla Ascensión|Ascension Island|isla|Atlántico Sur|eez|8379|
+i-helena|Isla Santa Elena|Saint Helena|isla|Atlántico Sur|eez|8380|
+i-tristan|Tristán de Acuña|Tristan da Cunha|isla|Atlántico Sur|eez|8382|
+i-trindade|Trindade y Martim Vaz|Trindade and Martim Vaz|isla|Atlántico Sur|eez|8381|
+i-malvinas|Islas Malvinas|Falkland Islands (Malvinas)|isla|Atlántico Sur|eez|8389|
+i-georgias|Georgias del Sur y Sandwich del Sur|South Georgia and the South Sandwich Islands|isla|Austral|eez|8383|
+i-bermudas|Bermudas|Bermuda|isla|Atlántico Norte|eez|8402|
+i-azores|Azores|Azores|isla|Atlántico Norte|eez|8361|
+i-madeira|Madeira|Madeira|isla|Atlántico Norte|eez|8363|
+i-canarias|Islas Canarias|Canary Islands|isla|Atlántico Norte|eez|8364|
+i-caboverde|Cabo Verde|Cape Verde|isla|Atlántico Norte|eez|8362|
+i-janmayen|Jan Mayen|Jan Mayen|isla|Atlántico Norte|eez|8437|
+i-svalbard|Svalbard|Svalbard|isla|Ártico|eez|33181|
+i-pitcairn|Islas Pitcairn|Pitcairn Islands|isla|Pacífico Sur|eez|8439|
+i-polinesia|Polinesia Francesa|French Polynesia|isla|Pacífico Sur|eez|8440|
+i-cook|Islas Cook|Cook Islands|isla|Pacífico Sur|eez|8446|
+i-samoa|Samoa Americana|American Samoa|isla|Pacífico Sur|eez|8444|
+i-fiyi|Fiyi|Fiji|isla|Pacífico Sur|eez|8325|
+i-caledonia|Nueva Caledonia|New Caledonia|isla|Pacífico Sur|eez|8312|
+i-norfolk|Isla Norfolk|Norfolk Island|isla|Pacífico Sur|eez|8310|
+i-marshall|Islas Marshall|Marshall Islands|isla|Pacífico Norte|eez|8318|
+i-palaos|Palaos|Palau|isla|Pacífico Norte|eez|8315|
+i-fenix|Islas Fénix|Phoenix Islands|isla|Pacífico Sur|eez|8450|
+i-clipperton|Isla Clipperton|Clipperton Island|isla|Pacífico Norte|eez|8401|
+i-reunion|La Reunión|Réunion|isla|Índico|eez|8338|
+i-chagos|Archipiélago de Chagos|Chagos Archipelago|isla|Índico|eez|62589|
+i-cocos|Islas Cocos (Keeling)|Cocos (Keeling) Islands|isla|Índico|eez|8308|
+i-navidad|Isla de Navidad|Christmas Island|isla|Índico|eez|8309|
+i-amsterdam|Ámsterdam y San Pablo|Amsterdam and Saint Paul|isla|Índico|eez|8386|
+i-crozet|Islas Crozet|Crozet Islands|isla|Austral|eez|8385|
+i-kerguelen|Islas Kerguelen|Kerguelen Islands|isla|Austral|eez|8387|
+i-principe|Islas Príncipe Eduardo|Prince Edward Islands|isla|Austral|eez|8384|
+i-heard|Islas Heard y McDonald|Heard and McDonald Islands|isla|Austral|eez|8388|
+i-macquarie|Isla Macquarie|Macquarie Island|isla|Austral|eez|8311|
+m-juanfernandez|Mar de Juan Fernández|Mar de Juan Fernández|amp|Pacífico Sur|chile|MAR DE JUAN FERNANDEZ|
+m-nazca|Nazca-Desventuradas|Nazca-Desventuradas|amp|Pacífico Sur|chile|NAZCA-DESVENTURADAS|
+m-rapanui|Rapa Nui|Rapa Nui|amp|Pacífico Sur|chile|RAPA NUI|
+m-motiro|Motu Motiro Hiva|Motu Motiro Hiva|amp|Pacífico Sur|chile|MOTU MOTIRO HIVA|
+m-diegoramirez|Diego Ramírez y Paso Drake|Diego Ramírez and Drake Passage|amp|Austral|chile|ISLA DIEGO RAMIREZ-PASO DRAKE|
+m-humboldt|Archipiélago de Humboldt|Humboldt Archipelago|amp|Pacífico Sur|chile|ARCHIPIELAGO DE HUMBOLDT|
+m-burdwood|Banco Burdwood (Namuncurá)|Burdwood Bank (Namuncurá)|amp|Atlántico Sur|bank||-62,-55.3,-56,-53.6
+m-yaganes|Yaganes|Yaganes|amp|Austral|circle||-65.0,-57.2,110
+m-papahanau|Papahānaumokuākea|Papahānaumokuākea|amp|Pacífico Norte|noaa|MNM1|
+m-remotas|Islas remotas del Pacífico|Pacific Remote Islands|amp|Pacífico Norte|noaa|MNM8|
+m-marianas|Fosa de las Marianas|Mariana Trench|amp|Pacífico Norte|noaa|MNM7|
+m-rose|Atolón Rose|Rose Atoll|amp|Pacífico Sur|noaa|MNM6|
+m-canyons|Cañones y montes submarinos del noreste|Northeast Canyons and Seamounts|amp|Atlántico Norte|noaa|MNM10|
+m-monterey|Bahía de Monterey|Monterey Bay|amp|Pacífico Norte|noaa|NMS11|
+m-olympic|Costa Olímpica|Olympic Coast|amp|Pacífico Norte|noaa|NMS13|
+m-florida|Cayos de Florida|Florida Keys|amp|Atlántico Norte|noaa|NMS4|
+m-gbr|Gran Barrera de Coral|Great Barrier Reef|amp|Pacífico Sur|capad|Great Barrier Reef|
+m-coral|Parque Marino del Mar del Coral|Coral Sea Marine Park|amp|Pacífico Sur|capad|Coral Sea|
+m-lordhowe|Lord Howe|Lord Howe|amp|Pacífico Sur|capad|Lord Howe|
+m-suroeste|Esquina suroeste de Australia|South-west Corner of Australia|amp|Índico|capad|South-west Corner|
+m-ningaloo|Ningaloo|Ningaloo|amp|Índico|capad|Ningaloo|
+m-kimberley|Kimberley|Kimberley|amp|Índico|capad|Kimberley|
+m-murray|Murray|Murray|amp|Índico|capad|Murray|
+m-tasmanfr|Fractura de Tasmania|Tasman Fracture|amp|Austral|capad|Tasman Fracture|
+m-kermadec|Islas Kermadec|Kermadec Islands|amp|Pacífico Sur|nz|Kermadec Islands Marine Reserve|
+m-ross|Mar de Ross|Ross Sea|amp|Austral|ccamlr|RS|
+m-orcadas|Plataforma sur de las Orcadas del Sur|South Orkney southern shelf|amp|Austral|ccamlr|SO|

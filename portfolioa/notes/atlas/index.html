@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Notas del mar — Ocean Atlas: aguas parecidas, lugares lejanos</title>
+<title>Ocean Atlas: aguas parecidas, lugares lejanos</title>
 <meta name="description" content="Atlas interactivo de semejanzas oceanográficas. Elige una región y descubre dónde más el mar tiene condiciones climatológicas parecidas.">
+<link rel="alternate" hreflang="es" href="https://sebacornnejo.github.io/portfolioa/notes/atlas/">
+<link rel="alternate" hreflang="en" href="https://sebacornnejo.github.io/portfolioa/notes/atlas/en/">
 <link rel="icon" href="/static/portfolio/Avatar1-small.ico">
+<link rel="preload" href="fuentes/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="atlas.css">
 <link rel="preload" href="datos/atlas.json" as="fetch" type="application/json" crossorigin>
+<script src="idioma/es.js" defer></script>
 <script src="atlas.js" defer></script>
 </head>
 <body>
@@ -17,100 +22,111 @@
 <filter id="brush" x="-8%" y="-20%" width="116%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G"/></filter>
 </defs></svg>
 
-<header class="nav">
-  <a class="brand" href="/portfolioa/#ocean-notes">← NOTAS DEL MAR</a>
-  <nav class="navlinks" aria-label="Secciones"><a href="#mapa">Mapa</a><a href="#huella">Huella</a><a href="#orbitas">Órbitas</a><a href="#metodo">Método</a></nav>
+<header class="obi">
+  <a class="mark" href="#portada" aria-label="Ocean Atlas, inicio">Ocean<br>Atlas</a>
+  <nav aria-label="Secciones"><a href="#mapa">Mapa</a><a href="#huella">Huella</a><a href="#orbitas">Órbitas</a><a href="#metodo">Método</a></nav>
+  <p class="lang"><span aria-current="true">ES</span><a href="en/" hreflang="en" lang="en" aria-label="English version">EN</a></p>
+  <a class="back" href="/portfolioa/#ocean-notes"><span>Notas del mar</span> <i aria-hidden="true">←</i></a>
 </header>
 
 <main>
-<section class="page hero" id="portada">
-  <div>
-    <p class="eyebrow">Ocean Atlas · Una geografía de las semejanzas</p>
-    <h1>Aguas<br>parecidas,<br><em>lugares<br>lejanos.</em></h1>
-    <p class="lead">Dos regiones pueden estar a medio planeta de distancia y compartir la misma clase de mar. Elige una y busca sus parientes.</p>
-    <a class="scroll-link" href="#mapa">Abrir el atlas &nbsp; ↓</a>
+<section class="cover" id="portada">
+  <h1><span class="l1"><span>aguas</span> <span>parecidas</span></span><span class="sr">, </span><span class="l2"><span>lugares</span> <span>lejanos</span></span></h1>
+  <div class="standfirst">
+    <p>Dos regiones pueden estar a medio planeta de distancia y compartir la misma clase de mar. <em>Elige una y busca sus parientes.</em></p>
+    <a class="go" href="#mapa">Abrir el atlas <span aria-hidden="true">↓</span></a>
   </div>
-  <figure class="hero-art">
-    <svg class="art" viewBox="0 0 640 560" role="img" aria-label="Dos islas distantes, unidas por una cuerda suelta, sobre dos manchas de agua iguales.">
-      <defs><path id="agua" d="M6 22C38 6 92 14 142 9S250 2 296 8 330 22 296 30 214 32 170 40 74 46 30 42-14 32 6 22Z"/></defs>
+  <svg class="scene" viewBox="0 0 1300 520" role="img" aria-label="Dos islas distantes, unidas por una cuerda suelta, sobre dos manchas de agua iguales.">
+    <defs><path id="agua" d="M6 22C38 6 92 14 142 9S250 2 296 8 330 22 296 30 214 32 170 40 74 46 30 42-14 32 6 22Z"/></defs>
+    <g transform="translate(884 -128) scale(1.24)">
       <g class="patch">
-        <path fill="#f4e4a2" d="M404 74C452 44 536 40 580 62S566 104 520 110 432 122 400 112 382 88 404 74Z"/>
         <path fill="#d3d480" d="M92 262C104 226 124 200 142 204S170 236 196 246 246 268 262 284 214 300 166 298 82 296 92 262Z"/>
         <path fill="#e8dfd2" d="M58 290C68 270 92 268 98 280S78 302 62 302 52 300 58 290Z"/>
         <use href="#agua" fill="#c2deee" transform="translate(-4 332)"/><use href="#agua" fill="#76b9b1" transform="translate(18 306)"/>
-        <path fill="#d3d480" d="M438 438C452 418 480 416 500 410S548 420 566 436 540 452 506 450 426 454 438 438Z"/>
-        <use href="#agua" fill="#c2deee" transform="translate(372 480) scale(.8)"/><use href="#agua" fill="#76b9b1" transform="translate(390 459) scale(.8)"/>
       </g>
       <g class="ink">
         <path stroke-width="1.9" d="M34 303C48 301 56 293 66 283 74 275 80 277 88 264 98 246 106 220 121 197 127 188 132 190 138 201 144 214 150 216 157 214 167 212 170 226 178 236 186 245 193 240 201 249 212 262 222 260 233 268 246 279 260 294 291 301"/>
         <path stroke-width="1.1" d="M121 199C118 222 126 234 119 252M140 206C147 226 143 240 153 256M178 238C176 250 184 262 181 274M96 262C101 268 99 276 105 283"/>
         <path stroke-width="1.6" d="M12 306C70 303 118 308 176 305 232 303 282 308 322 304"/>
+        <path stroke-width="1.2" d="M22 374C58 362 88 360 82 374 76 388 120 384 160 374 196 366 226 366 220 378M250 346C276 340 300 342 296 350"/>
+      </g>
+    </g>
+    <g transform="translate(-330 -112) scale(1.16)">
+      <g class="patch">
+        <path fill="#d3d480" d="M438 438C452 418 480 416 500 410S548 420 566 436 540 452 506 450 426 454 438 438Z"/>
+        <use href="#agua" fill="#c2deee" transform="translate(372 480) scale(.8)"/><use href="#agua" fill="#76b9b1" transform="translate(390 459) scale(.8)"/>
+      </g>
+      <g class="ink">
         <path stroke-width="1.7" d="M404 455C416 452 424 440 437 436 446 424 462 429 472 420 484 408 499 412 509 410 526 408 536 419 548 424 562 429 570 442 584 445 594 447 600 453 612 455"/>
         <path stroke-width="1" d="M452 432C459 436 457 443 464 448M522 414C526 424 535 428 536 438"/>
         <path stroke-width="1.4" d="M388 458C444 455 520 460 628 456"/>
         <path stroke-width="1.4" d="M497 411L500 380M511 410L508 380M497 380H512M500 380C499 372 509 372 508 380M504 373V367M516 372L524 369M517 377L526 378"/>
-        <path stroke-width="1.35" class="cord" pathLength="1" d="M233 268C262 238 300 214 330 226 356 237 352 262 336 261 318 259 326 232 356 232 396 232 420 262 410 280 402 293 386 283 394 270 406 252 446 268 466 296 484 322 492 346 500 370"/>
-        <path stroke-width="1.5" d="M46 138C62 118 84 112 104 118 110 96 138 78 160 86 168 88 170 98 162 104M160 88C186 60 232 66 238 90 240 100 232 106 224 102"/>
-        <path stroke-width="1.2" d="M22 374C58 362 88 360 82 374 76 388 120 384 160 374 196 366 226 366 220 378M250 346C276 340 300 342 296 350M414 516C444 506 468 506 462 518 456 528 494 526 528 518 556 512 580 512 576 520"/>
+        <path stroke-width="1.2" d="M414 516C444 506 468 506 462 518 456 528 494 526 528 518 556 512 580 512 576 520"/>
       </g>
-    </svg>
-    <figcaption class="caption">Dos islas, una misma agua. Ilustración sin escala.</figcaption>
-  </figure>
+    </g>
+    <g class="patch"><path fill="#f4e4a2" d="M560 84C608 54 692 50 736 72S722 114 676 120 588 132 556 122 538 98 560 84Z"/></g>
+    <g class="ink">
+      <path stroke-width="1.5" transform="translate(284 -268)" d="M500 392C516 372 538 366 558 372 564 350 592 332 614 340 622 342 624 352 616 358M614 342C640 314 686 320 692 344 694 354 686 360 678 356"/>
+      <path stroke-width="1.7" class="cord" pathLength="1" d="M926 249C868 296 806 318 752 296 700 274 706 214 746 220 790 228 778 298 716 316 638 338 566 316 520 250 490 206 442 198 436 234 432 270 486 274 490 236 496 190 436 160 388 182 326 212 288 276 262 326"/>
+    </g>
+  </svg>
+  <p class="caption side">Dos islas, una misma agua. Ilustración sin escala.</p>
 </section>
 
-<section class="page stage" id="mapa" aria-labelledby="t-mapa">
+<section class="page" id="mapa" aria-labelledby="t-mapa">
   <h2 id="t-mapa" class="sr">Mapa de semejanzas</h2>
-  <div class="ask" role="group" aria-label="Pregunta al atlas">
-    <span>¿Dónde más el océano se parece <span id="a">a</span></span>
-    <span class="field"><label class="sr" for="region">Región</label><select id="region"></select></span>
-    <span>por</span>
-    <span class="field"><label class="sr" for="modo">Tipo de semejanza</label><select id="modo">
-      <option value="estado">sus condiciones</option>
-      <option value="ciclo">su ciclo estacional</option>
-      <option value="fase">su ciclo, en cualquier mes</option>
-    </select></span>
-    <span>a más de</span>
-    <span class="field"><label class="sr" for="lejos">Distancia mínima</label><select id="lejos">
-      <option value="0">0 km</option><option value="1000">1000 km</option><option value="3000" selected>3000 km</option><option value="6000">6000 km</option><option value="10000">10 000 km</option>
-    </select><b>?</b></span>
-  </div>
-
-  <div class="paths" id="paths" aria-label="Preguntas para empezar"></div>
-
-  <div class="stagegrid">
-    <div class="canvas">
-      <div class="mapscroll" id="mapscroll" tabindex="0" role="region" aria-label="Mapa. En pantallas pequeñas se desplaza hacia los lados.">
-        <div class="mapbox" id="mapbox">
-          <svg id="land" aria-hidden="true"></svg>
-          <svg id="map" role="img" aria-labelledby="maptitle"><title id="maptitle">Mapa del océano con una marca por región</title></svg>
-        </div>
-      </div>
-      <div class="timebar">
-        <div class="months" id="months" role="radiogroup" aria-label="Momento del año climatológico"></div>
-        <button class="choice" id="play" aria-pressed="false">Recorrer el año</button>
-      </div>
-      <div class="orderbar">
-        <label for="orden">Ordenar y colorear por</label>
-        <select id="orden"></select>
-        <span id="familybox" hidden><label for="kfam">en</label> <input id="kfam" type="range" min="2" max="6" value="5"> <output id="kout"></output></span>
-        <span id="scale" class="scale"></span>
-      </div>
-      <figure class="swarmfig">
-        <svg id="swarm" role="img" aria-labelledby="swarmtitle"><title id="swarmtitle">Las mismas regiones, ordenadas por la variable elegida</title></svg>
-        <input id="lens" class="lens" type="range" min="0" max="1000" value="0" aria-label="Lente: recorre el eje y enciende en el mapa las regiones que quedan dentro">
-        <figcaption class="caption" id="lensout" aria-live="polite"></figcaption>
-      </figure>
+  <div class="question">
+    <div class="ask" role="group" aria-label="Pregunta al atlas">
+      <span>¿Dónde más el océano se parece <span id="a">a</span></span>
+      <span class="field one"><label class="sr" for="region">Región</label><select id="region"></select></span>
+      <span>por</span>
+      <span class="field two"><label class="sr" for="modo">Tipo de semejanza</label><select id="modo">
+        <option value="estado">sus condiciones</option>
+        <option value="ciclo">su ciclo estacional</option>
+        <option value="fase">su ciclo, en cualquier mes</option>
+      </select></span>
+      <span>a más de</span>
+      <span class="field three"><label class="sr" for="lejos">Distancia mínima</label><select id="lejos">
+        <option value="0">0 km</option><option value="1000">1000 km</option><option value="3000" selected>3000 km</option><option value="6000">6000 km</option><option value="10000">10 000 km</option>
+      </select></span><span>?</span>
     </div>
-
-    <aside class="kin" aria-labelledby="kin-name">
-      <p class="eyebrow" id="kin-cat"></p>
-      <h3 class="kin-name" id="kin-name"></h3>
-      <p class="kin-meta" id="kin-meta"></p>
-      <p class="label" id="kin-title"></p>
-      <ol id="kin-list"></ol>
-      <p class="kin-note" id="kin-note"></p>
-    </aside>
+    <ol class="paths" id="paths" aria-label="Preguntas para empezar"></ol>
   </div>
+
+  <div class="timebar">
+    <div class="months" id="months" role="radiogroup" aria-label="Momento del año climatológico"></div>
+    <button class="choice" id="play" aria-pressed="false">Recorrer el año</button>
+  </div>
+
+  <div class="mapscroll" id="mapscroll" tabindex="0" role="region" aria-label="Mapa. En pantallas pequeñas se desplaza hacia los lados.">
+    <div class="mapbox" id="mapbox">
+      <svg id="land" aria-hidden="true"></svg>
+      <svg id="map" role="img" aria-labelledby="maptitle"><title id="maptitle">Mapa del océano con una marca por región</title></svg>
+    </div>
+  </div>
+
+  <div class="orderbar">
+    <label for="orden">Ordenar y colorear por</label>
+    <select id="orden"></select>
+    <span id="familybox" hidden><span aria-hidden="true">en</span> <input id="kfam" aria-label="Número de familias" type="range" min="2" max="6" value="5"> <output id="kout"></output></span>
+    <span id="scale" class="scale"></span>
+  </div>
+  <figure class="swarmfig">
+    <svg id="swarm" role="img" aria-labelledby="swarmtitle"><title id="swarmtitle">Las mismas regiones, ordenadas por la variable elegida</title></svg>
+    <input id="lens" class="lens" type="range" min="0" max="1000" value="0" aria-label="Lente: recorre el eje y enciende en el mapa las regiones que quedan dentro">
+    <figcaption class="caption" id="lensout" aria-live="polite"></figcaption>
+    <p class="caption" id="absent"></p>
+  </figure>
+
+  <article class="kin" aria-labelledby="kin-name">
+    <div class="kin-head">
+      <h3 class="kin-name" id="kin-name"></h3>
+      <div><p class="tag" id="kin-cat"></p><p id="kin-meta"></p></div>
+    </div>
+    <p class="kin-title"><span id="kin-title"></span> <small>Cuanto menor el número, más se parecen. <span class="wide">El trazo pequeño es su año, visto como órbita.</span></small></p>
+    <ol id="kin-list"></ol>
+    <p class="caption" id="kin-note"></p>
+  </article>
 
   <details class="weights"><summary>Elegir qué variables cuentan</summary>
     <div id="vars" role="group" aria-label="Variables incluidas en la semejanza"></div>
@@ -120,66 +136,79 @@
 </section>
 
 <section class="page" id="huella" aria-labelledby="t-huella">
-  <div class="split head">
-    <h2 id="t-huella">Huella<br><em>oceanográfica</em></h2>
-    <div class="body stack">
-      <p>El color marca el <strong>promedio del año</strong>. El trazo muestra <strong>cómo cambia mes a mes</strong>. Dos mares pueden compartir la mancha y no el dibujo, o al revés.</p>
-      <p class="pair" id="pair"></p>
-    </div>
+  <h2 id="t-huella">huella oceanográfica</h2>
+  <div class="intro">
+    <p>El color marca el <strong>promedio del año</strong>. El trazo muestra <strong>cómo cambia mes a mes</strong>. Dos mares pueden compartir la mancha y no el dibujo, o al revés.</p>
+    <div><p class="pair" id="pair"></p><p class="caption" id="lag"></p></div>
   </div>
+  <p class="when" id="when" aria-live="off"></p>
   <div class="prints" id="prints"></div>
   <p class="caption" id="prints-note"></p>
   <details class="table"><summary>Ver los valores mensuales</summary><div class="tablewrap" id="table" tabindex="0" role="region" aria-label="Tabla de valores mensuales"></div></details>
 </section>
 
-<section class="page" id="orbitas" aria-labelledby="t-orbitas">
-  <div class="split wide">
-    <div class="stack">
-      <h2 id="t-orbitas">El año<br><em>es una órbita</em></h2>
-      <div class="body stack" id="orbit-text"></div>
-    </div>
-    <figure><svg id="orbit" class="art" viewBox="0 0 760 600" role="img" aria-label="Plano ambiental: cada punto es una región y cada trazo, el recorrido de sus doce meses"></svg>
-    <figcaption class="caption" id="orbit-note"></figcaption></figure>
-  </div>
+<section class="page field-olive" id="orbitas" aria-labelledby="t-orbitas">
+  <h2 id="t-orbitas">el año es una órbita</h2>
+  <figure><svg id="orbit" class="art" viewBox="0 0 1240 620" role="img" aria-label="Plano ambiental: cada punto es una región y cada trazo, el recorrido de sus doce meses"></svg></figure>
+  <div class="columns" id="orbit-text"></div>
+  <p class="caption" id="orbit-note"></p>
 </section>
 
 <section class="page" id="metodo" aria-labelledby="t-metodo">
-  <div class="split head"><h2 id="t-metodo">Cómo se<br><em>hizo</em></h2>
-  <div class="body stack"><p>El atlas describe condiciones típicas de la superficie. No sigue tendencias, eventos extremos ni años concretos.</p>
-  <p>Que dos regiones se parezcan aquí no significa que tengan los mismos organismos ni el mismo ecosistema.</p></div></div>
+  <h2 id="t-metodo">cómo se hizo</h2>
+  <div class="intro">
+    <p>El atlas describe condiciones típicas de la superficie. No sigue tendencias, eventos extremos ni años concretos.</p>
+    <p>Que dos regiones se parezcan aquí no significa que tengan los mismos organismos ni el mismo ecosistema.</p>
+  </div>
   <div class="refs">
-    <details><summary>Variables, fuentes y períodos</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de fuentes"><table>
-      <thead><tr><th>Variable</th><th>Producto</th><th>Tipo</th><th>Resolución</th><th>Período</th></tr></thead><tbody>
+    <details class="wide" open><summary>Variables, fuentes y períodos</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Tabla de fuentes"><table>
+      <thead><tr><th scope="col">Variable</th><th scope="col">Producto</th><th scope="col">Tipo</th><th scope="col">Resolución</th><th scope="col">Período</th></tr></thead><tbody>
       <tr><td>Temperatura superficial, °C</td><td>NOAA OISST v2.1, climatología mensual</td><td>Análisis de satélite y mediciones en el mar</td><td>0,25°</td><td>1991–2020</td></tr>
       <tr><td>Salinidad superficial</td><td>GLORYS12V1, climatología mensual, primer nivel (0,5 m)</td><td>Reanálisis (modelo con observaciones asimiladas)</td><td>0,083°</td><td>1993–2016</td></tr>
       <tr><td>Corriente media, m/s</td><td>GLORYS12V1, mismo conjunto</td><td>Reanálisis; valor derivado</td><td>0,083°</td><td>1993–2016</td></tr>
       <tr><td>Capa de mezcla, m</td><td>GLORYS12V1, mismo conjunto (criterio de densidad)</td><td>Reanálisis</td><td>0,083°</td><td>1993–2016</td></tr>
       <tr><td>Altura significativa del oleaje, m</td><td>WAVERYS, climatología mensual</td><td>Reanálisis de oleaje</td><td>0,2°</td><td>desde 1993 hasta 2020 o 2021 (los metadatos no coinciden)</td></tr>
       <tr><td>Clorofila-a, mg/m³</td><td>Copernicus-GlobColour, climatología diaria, mediana</td><td>Observación satelital</td><td>4 km</td><td>1998–2018</td></tr>
-      </tbody></table></div>
-      <p>Los períodos no son idénticos. Para comparar regiones entre sí el efecto debería ser pequeño frente a los contrastes espaciales, aunque no lo medimos. En las zonas polares, donde el hielo cambió más, conviene mayor cautela.</p>
-      <p>Contrastamos la salinidad con el World Ocean Atlas 2023, basado en mediciones. En 197 regiones la correlación es 0,99 y la diferencia mediana, 0,06. Las mayores discrepancias están en el Río de la Plata (unas 6 unidades), varios mares árticos (hasta 3,6) y el mar Rojo y el golfo Pérsico (algo más de 1). Las demás variables no tuvieron un contraste independiente. En el Río de la Plata la capa de mezcla queda fija en 8,3 m todo el año, probablemente por el límite del modelo en aguas tan someras.</p></details>
-    <details><summary>Cómo se promedia una región</summary>
+      </tbody></table></div></details>
+    <div class="cols">
+    <details open><summary>Cómo se mide la semejanza</summary>
+      <p>Corriente, clorofila y capa de mezcla pasan a escala logarítmica. Una diferencia de 0 indicaría dos mares iguales; una de 1, que se apartan en una desviación típica por variable.</p>
+      <p><strong>Condiciones.</strong> Cada variable se centra en su mediana y se divide por su dispersión. Hasta dos desviaciones la escala es lineal; más allá crece de forma logarítmica, para que los mares casi dulces, como el Báltico, no decidan todo. Un último ajuste iguala la varianza entre regiones: cada variable aporta en promedio entre 13 % y 18 % de la diferencia. <span id="sigma"></span></p>
+      <p><strong>Ciclo estacional.</strong> Compara cuánto se aparta cada mes del promedio anual de la región. Esas anomalías tienen su propia escala, y cada variable aporta entre 14 % y 18 %. <span id="sigma-cycle"></span></p>
+      <p>Con la opción <strong>en cualquier mes</strong>, el atlas prueba los doce desfases posibles, cuando hay datos para ello, y elige uno solo para todas las variables. No supone seis meses entre hemisferios. Es una simplificación: variables distintas pueden responder con retrasos distintos.</p>
+      <p>La diferencia es la raíz del promedio de las diferencias al cuadrado. Todas las candidatas se comparan con las mismas variables: las que tiene la región elegida. Una región a la que le falte alguna queda fuera de la lista. Hacen falta al menos cuatro variables, o todas las elegidas si son menos de cuatro.</p></details>
+    <details open><summary>Cuánto depende del método</summary>
+      <p>Los parientes cambian si cambian las reglas. Lo medimos en las 180 regiones con las seis variables. Al quitar una, los cinco primeros a más de 3000 km se conservan, en promedio, entre un 65 % y un 87 % en el promedio anual, entre un 63 % y un 89 % en el ciclo y entre un 55 % y un 83 % en cualquier mes.</p>
+      <p>En el promedio anual, la Patagonia central y el mar del Norte encabezan cada uno la lista del otro, aunque se quite cualquiera de las seis variables. Eso no vale para su ciclo estacional: ahí se parecen mucho menos, incluso al desplazarlo.</p>
+      <p>Cuando ni la región más cercana entra en el décimo más parecido de los pares con datos completos, el atlas lo dice: «las menos distintas». Ese límite se calcula para cada mes y para las variables elegidas.</p>
+      <p>La primera versión de esta nota, del 22 de diciembre de 2026, daba más peso a la salinidad y a la clorofila en las condiciones, y a la capa de mezcla en el ciclo. Se corrigió al día siguiente.</p></details>
+    <details open><summary>Contraste con otras fuentes</summary>
+      <p><strong>Salinidad.</strong> Comparada con el World Ocean Atlas 2023, basado en mediciones, la correlación en 197 regiones es 0,99 y la diferencia absoluta mediana, 0,06. Las mayores discrepancias están en el Río de la Plata (unas 6 unidades), varios mares árticos (hasta 3,6) y el mar Rojo y el golfo Pérsico (algo más de 1).</p>
+      <p><strong>Oleaje.</strong> Comparado con la <a href="https://doi.org/10.5285/47140d618dcc40309e1edbca7e773478">altimetría satelital de ESA CCI</a> en 2000, 2005, 2010 y 2015, la correlación de los promedios anuales en 184 regiones es 0,99, y la de los ciclos, 0,97. El atlas da olas unos 0,1 m más bajas, y cerca de 0,5 m más bajas en mares cerrados como el golfo de Finlandia y el mar de Liguria. WAVERYS asimila parte de esos datos, así que el contraste no es del todo independiente.</p>
+      <p id="contraste"><strong>Temperatura y capa de mezcla.</strong> Comparadas con la <a href="https://doi.org/10.1002/2017GL073426">climatología de flotadores Argo</a> en las 130 regiones que esta cubre todo el año. Argo mide poco en aguas someras. La temperatura coincide: correlación de 0,999 y diferencia absoluta mediana de 0,2 °C. La capa de mezcla ordena las regiones de manera parecida (0,95 en el promedio anual y 0,96 en el ciclo, en escala logarítmica), pero la del atlas es cerca de 30 % más somera. Parte de esa diferencia puede venir de cómo define cada producto el límite de la capa.</p>
+      <p>La corriente y la clorofila no tuvieron un contraste externo.</p>
+      <p>En el Río de la Plata la capa de mezcla queda fija en 8,3 m todo el año, probablemente por el límite del modelo en aguas tan someras.</p>
+      <p>Los períodos de los productos no son idénticos. Para comparar regiones entre sí el efecto debería ser pequeño frente a los contrastes espaciales, aunque no lo medimos. En las zonas polares, donde el hielo cambió más, conviene mayor cautela.</p></details>
+    <details open><summary>Cómo se promedia una región</summary>
       <p>Cada producto se lleva a una grilla de 0,25°. El promedio regional pondera cada celda por su superficie, por la fracción que cae dentro del polígono y por la fracción de océano. Si menos de la mitad de la región tiene datos en un mes, ese mes queda vacío: no se rellena. Pasa con la clorofila en la noche polar y con el oleaje bajo el hielo.</p>
-      <p>El promedio anual pondera cada mes por su número de días. Se calcula con al menos nueve meses; con menos describiría una estación, no el año. La ficha muestra promedios aritméticos. La semejanza, en cambio, promedia los meses después de transformarlos, así que en variables logarítmicas puede haber pequeñas diferencias entre ambos.</p>
+      <p>El promedio anual pondera cada mes por su número de días y necesita al menos nueve meses; con menos describiría una estación, no el año. La huella muestra promedios aritméticos. La semejanza promedia los meses después de transformarlos, así que en variables logarítmicas puede haber pequeñas diferencias entre ambos.</p>
       <p><strong>Corriente.</strong> El producto ofrece las componentes medias del vector. El atlas usa la rapidez de esa corriente media, que es menor que la rapidez media del agua donde el flujo cambia de sentido o abundan los remolinos.</p>
       <p><strong>Clorofila.</strong> Se promedia en escala logarítmica, por lo que el resultado es una media geométrica. Cada mes se representa con el día 15 de la climatología diaria, calculada con una ventana de 11 días. Cerca de la costa y en aguas turbias, el satélite puede sobrestimarla.</p></details>
-    <details><summary>Cómo se mide la semejanza</summary>
-      <p>Corriente, clorofila y capa de mezcla pasan a escala logarítmica. Luego cada variable se centra en su mediana y se divide por su rango intercuartílico, reescalado para equivaler a una desviación típica. Hasta dos desviaciones la escala es lineal; más allá crece de forma logarítmica. Sin ese ajuste, los mares casi dulces, como el Báltico, decidirían por sí solos los ejes y las familias. La diferencia entre dos regiones es la raíz del promedio de las diferencias al cuadrado, con el mismo peso para cada variable activa. Un valor de 1 equivale a una desviación por variable. <span id="sigma"></span></p>
-      <p><strong>Condiciones</strong> compara los promedios anuales o los de un mes. <strong>Ciclo estacional</strong> resta primero el promedio anual y compara la forma y la amplitud del año. Con la opción <strong>en cualquier mes</strong>, el atlas prueba los doce desfases posibles y elige uno solo para todas las variables. No supone seis meses entre hemisferios. Es una simplificación: variables distintas pueden responder con retrasos distintos.</p>
-      <p>Todas las candidatas se comparan con las mismas variables: las que tiene la región elegida en ese momento. Una región a la que le falte alguna queda fuera de la lista. Hacen falta al menos cuatro variables, o todas las elegidas si son menos de cuatro.</p></details>
-    <details><summary>Familias y órbitas</summary>
+    <details open><summary>Familias y órbitas</summary>
       <p>Las familias salen de un agrupamiento jerárquico de Ward sobre los promedios anuales. Las 18 regiones polares sin un año completo no intervienen en ese paso. Después, cada región se asigna al centro más cercano con las variables que tiene, y la misma regla se aplica a cada mes. Así se ve qué regiones cambian de familia durante el año. <span id="silh"></span></p>
       <p>El plano de las órbitas es un análisis de componentes principales de los meses completos. Resume seis variables en dos ejes, así que dos puntos cercanos en el dibujo pueden diferir en lo que el plano no muestra. La lista de parientes usa siempre todas las variables activas, no el dibujo.</p></details>
-    <details><summary>Regiones, límites y nombres</summary>
-      <p>Hay 198 regiones, y algunas se superponen. Las islas se representan con su zona económica exclusiva, que es una aproximación a sus aguas. Yaganes es un círculo de 110 km de radio, y el Banco Burdwood, el área con menos de 200 m de profundidad en ese sector. Las grandes regiones oceánicas promedian ambientes diversos.</p>
+    <details open><summary>Regiones, límites y nombres</summary>
+      <p>Hay 198 regiones, y algunas se superponen. Casi todas las islas se representan con su zona económica exclusiva, que es una aproximación a sus aguas; Islandia, Feroe y Aleutianas, con su gran ecosistema marino. Yaganes es un círculo de 110 km de radio, y el Banco Burdwood, el área con menos de 200 m de profundidad en ese sector. Las grandes regiones oceánicas promedian ambientes diversos.</p>
+      <p>Las distancias van de borde a borde, en pasos de 250 km.</p>
       <p>El mapa muestra las celdas que entraron en el cálculo, no límites legales. Los nombres y contornos no expresan una posición sobre soberanía. Hay reclamos superpuestos sobre Malvinas, Georgias del Sur y Sandwich del Sur.</p>
-      <p>Las áreas protegidas pequeñas no se incluyen porque los productos no las resuelven. Regiones como Ningaloo, Kermadec o el Archipiélago de Humboldt tienen pocas celdas, y la ficha lo avisa.</p></details>
-    <details><summary>Créditos y licencias</summary>
+      <p>Las áreas protegidas pequeñas no se incluyen porque los productos no las resuelven. Regiones como Ningaloo, Kermadec o el Archipiélago de Humboldt tienen pocas celdas, y el atlas lo avisa.</p></details>
+    <details open><summary>Créditos y licencias</summary>
       <p>Generado con información de E.U. Copernicus Marine Service: física <a href="https://doi.org/10.48670/moi-00021">10.48670/moi-00021</a>, oleaje <a href="https://doi.org/10.48670/moi-00022">10.48670/moi-00022</a>, color del océano <a href="https://doi.org/10.48670/moi-00281">10.48670/moi-00281</a>. Temperatura: <a href="https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html">NOAA OISST v2.1</a>, NOAA PSL.</p>
       <p>Límites de cálculo: <a href="https://marineregions.org/">Marine Regions</a>, Flanders Marine Institute (mares IHO v3, <a href="https://doi.org/10.14284/323">10.14284/323</a>; zonas económicas v12, <a href="https://doi.org/10.14284/632">10.14284/632</a>; provincias de Longhurst); Large Marine Ecosystems, NOAA; CCAMLR; CAPAD 2024, Commonwealth of Australia; NOAA MPA Inventory; SUBPESCA y Ministerio del Medio Ambiente de Chile; Department of Conservation, Nueva Zelanda; centro de Yaganes, © colaboradores de OpenStreetMap. Costas y batimetría de 200 m: Natural Earth.</p>
-      <p>Dirección visual inspirada en la portada de <em>Butter Party</em>, Bread &amp; Butter, ALFA, 1981. La idea de un enjambre explorable vinculado a un mapa parte de la <a href="https://visquill.com/gallery/life-expectancy">galería de VisQuill</a>; el diseño y el código de este atlas son propios.</p>
+      <p>Dirección visual inspirada en la portada de <em>Butter Party</em>, Bread &amp; Butter, ALFA, 1981, y en el rediseño de 2016 de la revista <em>Creative Review</em>. La idea de un enjambre explorable vinculado a un mapa parte de la <a href="https://visquill.com/gallery/life-expectancy">galería de VisQuill</a>. El diseño y el código de este atlas son propios.</p>
+      <p>Tipografías: <a href="fuentes/OFL-Sofia-Sans.txt">Sofia Sans Extra Condensed</a> y <a href="fuentes/OFL-Literata.txt">Literata</a>, con licencia SIL Open Font.</p>
       <p>Los <a href="proceso/LEEME.md">programas de procesamiento</a> permiten repetir el cálculo.</p></details>
+    </div>
   </div>
   <p class="links"><a href="/portfolioa/#ocean-notes">← Volver al portafolio</a><a href="#mapa">Volver al mapa ↑</a></p>
 </section>

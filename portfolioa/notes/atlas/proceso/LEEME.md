@@ -23,13 +23,20 @@ Elige una carpeta de trabajo fuera del repositorio. En los ejemplos se llama `tr
 6. Dibuja la base del mapa: `python build_land.py trabajo/geo/land/ne_50m_land.shp trabajo/land.json`.
 7. Genera los datos del sitio: `python build_atlas.py regions.csv trabajo/huellas.npz trabajo/campos trabajo/land.json ../datos`.
 
-Para repetir el contraste de salinidad, descarga el archivo que indica `check_salinity.py` y ejecútalo.
+Para repetir los contrastes con otras fuentes:
 
-El último paso se detiene si un promedio regional sale de los límites físicos definidos en `VARS`. También imprime los rangos, los meses sin datos, la varianza de los ejes y el índice de silueta de las familias. Revísalos antes de publicar.
+- Dependencia del método: `python check_robustness.py`. Usa solo `datos/atlas.json`.
+- Salinidad: descarga el archivo que indica `check_salinity.py` y ejecútalo.
+- Temperatura y capa de mezcla: `python check_external.py argo ../datos`.
+- Oleaje: `python check_external.py waves ../datos`. Tarda unos diez minutos.
+
+Para cambiar solo el método de comparación no hace falta descargar nada: edita `build_space.py` y ejecuta `python build_space.py ../datos/atlas.json`. Parte de los promedios mensuales ya publicados.
+
+El último paso se detiene si un promedio regional sale de los límites físicos definidos en `VARS`. También imprime los rangos, los meses sin datos, el aporte de cada variable a la diferencia, la varianza de los ejes y el índice de silueta de las familias. Revísalos antes de publicar.
 
 ## Agregar una región
 
-Añade una fila a `regions.csv` y repite los pasos 2, 4 y 7. Las columnas son: identificador, nombre, categoría, cuenca, fuente, clave en la fuente y recorte opcional.
+Añade una fila a `regions.csv` y repite los pasos 2, 4 y 7. Las columnas son: identificador, nombre en español, nombre en inglés, categoría, cuenca, fuente, clave en la fuente y recorte opcional.
 
 | `src` | Clave | Recorte |
 |---|---|---|
@@ -46,5 +53,8 @@ Las regiones en forma de anillo, como las del océano Austral, necesitan un punt
 
 - **Acceso a Copernicus.** `fetch_fields.py` fija el servicio `arco-geo-series`. El predeterminado agrupa los datos por tiempo y transfiere muchas veces más para obtener los mismos mapas.
 - **Sin relleno.** Un mes con menos de la mitad de la región cubierta queda vacío.
-- **Escala.** La función `soften` existe en `build_atlas.py` y en `../atlas.js`. Si cambias una, cambia la otra.
+- **Escala.** Las mismas fórmulas están en `build_space.py` y en `../atlas.js`. Si cambias unas, cambia las otras.
+- **Peso de las variables.** Cada variable se divide por su dispersión entre regiones, y las anomalías del ciclo tienen su propia escala. `build_space.py` imprime cuánto aporta cada una: debería quedar entre 13 % y 18 %. Sin ese ajuste, la salinidad decidía 36 % de las condiciones y la capa de mezcla 54 % del ciclo.
+- **Distancias.** `atlas.json` guarda la distancia mínima entre bordes en pasos de 250 km, redondeada hacia abajo. La primera versión usaba una muestra de unas 800 celdas por región. Se comparó con las huellas completas de 1° y se corrigieron 171 de los 19 503 pares, con diferencias de hasta 272 km. `build_atlas.py` ahora usa todas las celdas.
+- **Idiomas.** `../index.html` y `../en/index.html` comparten estructura, código y datos. Los textos que escribe el código están en `../idioma/`. Todo cambio va en los dos.
 - **Geometrías.** El sitio publica celdas de 1° derivadas del cálculo, no los polígonos originales. Los límites de WDPA y MEOW no se usan por sus condiciones de redistribución.
