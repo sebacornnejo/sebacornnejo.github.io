@@ -39,6 +39,7 @@ En **Actions**, abre la ejecución de Pages que corresponde al commit integrado.
 - En el portafolio general, la ficha **Sala del Oleaje** de **In development** abre [el faro-museo](https://sebacornnejo.github.io/portfoliog/sala-del-oleaje/) en una pestaña nueva. Para actualizarlo, reemplaza la carpeta `portable-source/sala-del-oleaje/` (con `index.html`, `support.js`, `vendor/` y `fonts/`) antes de generar la entrega.
 - En /portfoliog/, More → dySWA Scope abre https://sebacornnejo.github.io/dyswa-scope/
 - En /portfoliog/, More → driftSWA Scope abre https://sebacornnejo.github.io/driftswa-scope/
+- En /portfoliog/, More → eddySWA Scope abre https://sebacornnejo.github.io/eddyswa-scope/
 - En /portfolioa/, la ficha **Distant places, similar waters** abre [Ocean Atlas](https://sebacornnejo.github.io/portfolioa/notes/atlas/en/) en inglés; el selector ES/EN cambia de idioma sin perder la vista. Para actualizarlo, edita la carpeta `portable-source/atlas/`.
 
 Si todavía ves la portada anterior, comprueba primero el commit de la última ejecución de Pages. Si ya terminó correctamente, recarga con **Ctrl+F5**. Ante un **404** general, revisa la rama, la carpeta de publicación y la posición de `index.html`. Si necesitas volver a la versión previa, abre la propuesta ya integrada, pulsa **Revert** e integra la propuesta de reversión que crea GitHub. El historial del repositorio conserva ambas versiones.
